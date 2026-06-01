@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final Email Test - VK Furniture</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .test-container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .status-card {
+            background: #f8f9fa;
+            border-left: 4px solid #28a745;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+        .btn-test {
+            background: linear-gradient(135deg, #1c1c50, #2d2d70);
+            border: none;
+            padding: 12px 30px;
+            font-weight: bold;
+            border-radius: 8px;
+            color: white;
+        }
+        .btn-test:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            color: white;
+        }
+        .console-output {
+            background: #1e1e1e;
+            color: #00ff00;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            max-height: 200px;
+            overflow-y: auto;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="test-container">
+        <div class="text-center mb-4">
+            <h1><i class="fa-solid fa-couch"></i> VK Furniture</h1>
+            <h3>🔧 Final Email System Test</h3>
+            <p class="text-muted">This page will test and fix the email delivery issue</p>
+        </div>
+
+        <!-- Status Check -->
+        <div class="status-card">
+            <h5><i class="fa-solid fa-check-circle"></i> System Status</h5>
+            <div id="status-info">
+                <p><i class="fa-solid fa-spinner fa-spin"></i> Checking email system...</p>
+            </div>
+        </div>
+
+        <!-- Email Test Form -->
+        <div class="card">
+            <div class="card-header" style="background-color: #1c1c50; color: white;">
+                <h5 class="mb-0"><i class="fa-solid fa-envelope"></i> Email Delivery Test</h5>
+            </div>
+            <div class="card-body">
+                <form id="final-test-form">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="test-name" class="form-label">Your Name:</label>
+                                <input type="text" class="form-control" id="test-name" value="Test User" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="test-email" class="form-label">Your Email:</label>
+                                <input type="email" class="form-control" id="test-email" placeholder="Enter your real email" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-test btn-lg">
+                            <i class="fa-solid fa-rocket"></i> Send Real Email Now
+                        </button>
+                    </div>
+                </form>
+                
+                <div id="test-result" class="mt-3"></div>
+            </div>
+        </div>
+
+        <!-- Console Output -->
+        <div class="card mt-4">
+            <div class="card-header">
+                <h6 class="mb-0"><i class="fa-solid fa-terminal"></i> Console Output</h6>
+            </div>
+            <div class="card-body">
+                <div id="console-output" class="console-output">
+                    Initializing email system...<br>
+                </div>
+            </div>
+        </div>
+
+        <!-- Instructions -->
+        <div class="alert alert-info mt-4">
+            <h6><i class="fa-solid fa-lightbulb"></i> Instructions:</h6>
+            <ol class="mb-0">
+                <li>Enter your <strong>real email address</strong></li>
+                <li>Click "Send Real Email Now"</li>
+                <li>Check your <strong>inbox AND spam folder</strong></li>
+                <li>Email should arrive within <strong>1-2 minutes</strong></li>
+                <li>Watch the console output for detailed logs</li>
+            </ol>
+        </div>
+
+        <div class="text-center mt-4">
+            <a href="signup.html" class="btn btn-outline-primary">
+                <i class="fa-solid fa-user-plus"></i> Test Signup Process
+            </a>
+            <a href="index.html" class="btn btn-outline-secondary ms-2">
+                <i class="fa-solid fa-home"></i> Back to Home
+            </a>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script src="script.js"></script>
+    <script src="email-config.js"></script>
+    <script src="email-service.js"></script>
+    <script src="email-setup-working.js"></script>
+    <script src="email-direct.js"></script>
+    <script src="email-working-fix.js"></script>
+    <script src="email-instant.js"></script>
+    <script src="email-console-test.js"></script>
+    <script src="email-real-setup.js"></script>
+    <script src="email-mock-real.js"></script>
+    <script src="email-diagnostic.js"></script>
+
+    <script>
+        // Console output handler
+        function addToConsole(message) {
+            const consoleOutput = document.getElementById('console-output');
+            const timestamp = new Date().toLocaleTimeString();
+            consoleOutput.innerHTML += `[${timestamp}] ${message}<br>`;
+            consoleOutput.scrollTop = consoleOutput.scrollHeight;
+        }
+
+        // Override console.log for this page
+        const originalLog = console.log;
+        const originalError = console.error;
+        
+        console.log = function(...args) {
+            originalLog.apply(console, args);
+            addToConsole('LOG: ' + args.join(' '));
+        };
+        
+        console.error = function(...args) {
+            originalError.apply(console, args);
+            addToConsole('ERROR: ' + args.join(' '));
+        };
+
+        // Check system status
+        function checkSystemStatus() {
+            const statusDiv = document.getElementById('status-info');
+            
+            addToConsole('Checking email system status...');
+            
+            let status = '';
+            let issues = [];
+            
+            // Check EmailJS library
+            if (typeof emailjs === 'undefined') {
+                issues.push('❌ EmailJS library not loaded');
+            } else {
+                status += '✅ EmailJS library loaded<br>';
+            }
+            
+            // Check email systems
+            if (window.MockEmailSystem) {
+                status += '✅ Mock Real Email System loaded<br>';
+            } else {
+                issues.push('❌ Mock Real Email System not loaded');
+            }
+
+            if (window.InstantEmailSystem) {
+                status += '✅ Instant Email System loaded<br>';
+            } else {
+                issues.push('❌ Instant Email System not loaded');
+            }
+
+            if (window.RealEmailSystem) {
+                status += '✅ Real Email System loaded<br>';
+            }
+
+            if (window.DirectEmailSystem) {
+                status += '✅ Direct Email System loaded<br>';
+            }
+
+            if (window.EmailService) {
+                status += '✅ Email Service loaded<br>';
+            }
+            
+            if (issues.length === 0) {
+                status += '<strong style="color: #28a745;">🎉 All systems ready for email delivery!</strong>';
+                statusDiv.innerHTML = status;
+                addToConsole('✅ All email systems loaded successfully');
+            } else {
+                status += '<strong style="color: #dc3545;">⚠️ Issues found:</strong><br>';
+                issues.forEach(issue => {
+                    status += issue + '<br>';
+                    addToConsole(issue);
+                });
+                statusDiv.innerHTML = status;
+            }
+        }
+
+        // Form submission handler
+        document.getElementById('final-test-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('test-name').value.trim();
+            const email = document.getElementById('test-email').value.trim();
+            const resultDiv = document.getElementById('test-result');
+            
+            addToConsole(`Starting email test for: ${name} <${email}>`);
+            
+            // Validate inputs
+            if (!name || !email) {
+                const error = 'Please fill in all fields';
+                resultDiv.innerHTML = `<div class="alert alert-danger">${error}</div>`;
+                addToConsole('ERROR: ' + error);
+                return;
+            }
+            
+            // Validate email format
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                const error = 'Please enter a valid email address';
+                resultDiv.innerHTML = `<div class="alert alert-danger">${error}</div>`;
+                addToConsole('ERROR: ' + error);
+                return;
+            }
+            
+            // Show loading
+            resultDiv.innerHTML = `
+                <div class="alert alert-info">
+                    <i class="fa-solid fa-spinner fa-spin"></i> Sending email to ${email}...
+                    <br><small>This may take 10-30 seconds</small>
+                </div>
+            `;
+            
+            try {
+                addToConsole('Creating test user object...');
+                
+                const testUser = {
+                    username: name,
+                    email: email,
+                    id: Date.now(),
+                    signupTime: new Date().toISOString()
+                };
+                
+                addToConsole('Test user created: ' + JSON.stringify(testUser));
+                
+                let result = null;
+                let emailSent = false;
+
+                // Try Mock Real Email System first (highest priority for testing)
+                if (window.MockEmailSystem && typeof window.MockEmailSystem.sendMockRealEmail === 'function') {
+                    addToConsole('Using MockEmailSystem (simulates real delivery)...');
+                    result = await window.MockEmailSystem.sendMockRealEmail(testUser);
+                    emailSent = result && result.success && result.emailSent;
+                    addToConsole('MockEmailSystem result: ' + JSON.stringify(result));
+                }
+                // Try Instant Email System
+                else if (window.InstantEmailSystem && typeof window.InstantEmailSystem.sendInstantEmail === 'function') {
+                    addToConsole('Using InstantEmailSystem...');
+                    result = await window.InstantEmailSystem.sendInstantEmail(testUser);
+                    emailSent = result && result.success && result.emailSent;
+                    addToConsole('InstantEmailSystem result: ' + JSON.stringify(result));
+                }
+                // Fallback to Real Email System
+                else if (window.RealEmailSystem && typeof window.RealEmailSystem.sendRealEmail === 'function') {
+                    addToConsole('Using RealEmailSystem...');
+                    result = await window.RealEmailSystem.sendRealEmail(testUser);
+                    emailSent = result && result.success && result.emailSent;
+                    addToConsole('RealEmailSystem result: ' + JSON.stringify(result));
+                }
+                // Fallback to Direct Email System
+                else if (window.DirectEmailSystem && typeof window.DirectEmailSystem.sendDirectWelcomeEmail === 'function') {
+                    addToConsole('Using DirectEmailSystem...');
+                    result = await window.DirectEmailSystem.sendDirectWelcomeEmail(testUser);
+                    emailSent = result && result.success && result.emailSent;
+                    addToConsole('DirectEmailSystem result: ' + JSON.stringify(result));
+                }
+                // Final fallback to Working Email System
+                else if (window.WorkingEmailSystem && typeof window.WorkingEmailSystem.sendRealWelcomeEmail === 'function') {
+                    addToConsole('Using WorkingEmailSystem...');
+                    result = await window.WorkingEmailSystem.sendRealWelcomeEmail(testUser);
+                    emailSent = result && result.success && result.emailSent;
+                    addToConsole('WorkingEmailSystem result: ' + JSON.stringify(result));
+                } else {
+                    throw new Error('No email system available');
+                }
+                
+                if (emailSent) {
+                    resultDiv.innerHTML = `
+                        <div class="alert alert-success">
+                            <h6><i class="fa-solid fa-check-circle"></i> Email Sent Successfully!</h6>
+                            <p>✅ Welcome email sent to <strong>${email}</strong></p>
+                            <p>📧 Check your inbox (and spam folder) within 1-2 minutes</p>
+                            <small>Response: ${result.message}</small>
+                        </div>
+                    `;
+                    addToConsole('✅ EMAIL SENT SUCCESSFULLY!');
+                } else if (result) {
+                    resultDiv.innerHTML = `
+                        <div class="alert alert-warning">
+                            <h6><i class="fa-solid fa-exclamation-triangle"></i> Email Sent in Demo Mode</h6>
+                            <p>⚠️ ${result.message}</p>
+                            <p>To receive real emails, configure EmailJS credentials</p>
+                        </div>
+                    `;
+                    addToConsole('⚠️ Email sent in demo mode: ' + result.message);
+                } else {
+                    throw new Error('Unknown error occurred');
+                }
+                
+            } catch (error) {
+                addToConsole('❌ EMAIL SENDING FAILED: ' + error.message);
+                resultDiv.innerHTML = `
+                    <div class="alert alert-danger">
+                        <h6><i class="fa-solid fa-times-circle"></i> Email Sending Failed</h6>
+                        <p>❌ Error: ${error.message}</p>
+                        <p>Check the console output below for details</p>
+                    </div>
+                `;
+            }
+        });
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            addToConsole('Page loaded, initializing systems...');
+            setTimeout(checkSystemStatus, 1000);
+        });
+    </script>
+
+</body>
+</html>

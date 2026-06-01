@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Protection Test - VK Furniture</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #6f42c1 0%, #e83e8c 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .protection-container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .btn-protection {
+            background: linear-gradient(135deg, #6f42c1, #e83e8c);
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            font-weight: bold;
+            border-radius: 8px;
+            margin: 5px;
+        }
+        .btn-protection:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            color: white;
+        }
+        .console-output {
+            background: #1e1e1e;
+            color: #00ff00;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 15px;
+        }
+        .stats-box {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="protection-container">
+        <div class="text-center mb-4">
+            <h1><i class="fa-solid fa-couch"></i> VK Furniture</h1>
+            <h2>🔒 Email Protection System Test</h2>
+            <p class="text-muted">Test email duplicate prevention and user protection</p>
+        </div>
+
+        <div class="card">
+            <div class="card-header" style="background-color: #6f42c1; color: white;">
+                <h5 class="mb-0"><i class="fa-solid fa-shield-alt"></i> Protection System Tests</h5>
+            </div>
+            <div class="card-body">
+                <button onclick="showRegistrationStats()" class="btn btn-protection">
+                    <i class="fa-solid fa-chart-bar"></i> Show Registration Stats
+                </button>
+                <button onclick="testEmailCheck()" class="btn btn-protection">
+                    <i class="fa-solid fa-envelope-circle-check"></i> Test Email Check
+                </button>
+                <button onclick="testDuplicateSignup()" class="btn btn-protection">
+                    <i class="fa-solid fa-user-times"></i> Test Duplicate Signup
+                </button>
+                <button onclick="clearTestData()" class="btn btn-danger">
+                    <i class="fa-solid fa-trash"></i> Clear Test Data
+                </button>
+                
+                <div id="test-results" class="stats-box mt-3" style="display: none;">
+                    <h6>Test Results:</h6>
+                    <div id="results-content"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header" style="background-color: #e83e8c; color: white;">
+                <h6 class="mb-0"><i class="fa-solid fa-user-plus"></i> Test Signup Protection</h6>
+            </div>
+            <div class="card-body">
+                <form id="test-signup-form">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <input type="text" class="form-control" id="test-username" 
+                                   placeholder="Test Username" required>
+                        </div>
+                        <div class="col-md-4">
+                            <input type="email" class="form-control" id="test-email" 
+                                   placeholder="Test Email" required>
+                        </div>
+                        <div class="col-md-4">
+                            <input type="password" class="form-control" id="test-password" 
+                                   placeholder="Test Password" required>
+                        </div>
+                    </div>
+                    <div class="text-center mt-3">
+                        <button type="submit" class="btn btn-protection">
+                            <i class="fa-solid fa-user-plus"></i> Test Signup
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header">
+                <h6 class="mb-0"><i class="fa-solid fa-terminal"></i> Console Output</h6>
+            </div>
+            <div class="card-body">
+                <div id="console-output" class="console-output">
+                    Email Protection System Test loaded...<br>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-4">
+            <a href="signup.html" class="btn btn-outline-primary">
+                <i class="fa-solid fa-user-plus"></i> Test Real Signup
+            </a>
+            <a href="login.html" class="btn btn-outline-success ms-2">
+                <i class="fa-solid fa-sign-in-alt"></i> Test Login
+            </a>
+            <a href="index.html" class="btn btn-outline-secondary ms-2">
+                <i class="fa-solid fa-home"></i> Home
+            </a>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script src="email-protection-system.js"></script>
+    <script src="login-protection-system.js"></script>
+
+    <script>
+        // Console output handler
+        function addToConsole(message) {
+            const consoleOutput = document.getElementById('console-output');
+            const timestamp = new Date().toLocaleTimeString();
+            consoleOutput.innerHTML += `[${timestamp}] ${message}<br>`;
+            consoleOutput.scrollTop = consoleOutput.scrollHeight;
+        }
+
+        // Override console for this page
+        const originalLog = console.log;
+        const originalError = console.error;
+        
+        console.log = function(...args) {
+            originalLog.apply(console, args);
+            addToConsole('LOG: ' + args.join(' '));
+        };
+        
+        console.error = function(...args) {
+            originalError.apply(console, args);
+            addToConsole('ERROR: ' + args.join(' '));
+        };
+
+        // Show results
+        function showResults(content) {
+            const resultsDiv = document.getElementById('test-results');
+            const contentDiv = document.getElementById('results-content');
+            contentDiv.innerHTML = content;
+            resultsDiv.style.display = 'block';
+        }
+
+        // Show registration statistics
+        function showRegistrationStats() {
+            addToConsole('📊 Getting registration statistics...');
+            
+            if (window.EmailProtection && window.EmailProtection.getRegistrationStats) {
+                const stats = window.EmailProtection.getRegistrationStats();
+                
+                let content = `
+                    <h6>📊 Registration Statistics</h6>
+                    <p><strong>Total Registered Emails:</strong> ${stats.totalRegisteredEmails}</p>
+                    <p><strong>Total Users:</strong> ${stats.totalUsers}</p>
+                `;
+                
+                if (stats.registeredEmails.length > 0) {
+                    content += `<p><strong>Registered Emails:</strong></p><ul>`;
+                    stats.registeredEmails.forEach(email => {
+                        content += `<li>${email}</li>`;
+                    });
+                    content += `</ul>`;
+                }
+                
+                if (stats.recentUsers.length > 0) {
+                    content += `<p><strong>Recent Users:</strong></p><ul>`;
+                    stats.recentUsers.forEach(user => {
+                        content += `<li>${user.username} (${user.email})</li>`;
+                    });
+                    content += `</ul>`;
+                }
+                
+                showResults(content);
+            } else {
+                showResults('<p class="text-danger">❌ Email Protection System not available</p>');
+            }
+        }
+
+        // Test email check
+        function testEmailCheck() {
+            const testEmail = 'test@example.com';
+            addToConsole('🧪 Testing email check for: ' + testEmail);
+            
+            if (window.EmailProtection && window.EmailProtection.isEmailRegistered) {
+                const isRegistered = window.EmailProtection.isEmailRegistered(testEmail);
+                
+                const content = `
+                    <h6>📧 Email Check Test</h6>
+                    <p><strong>Test Email:</strong> ${testEmail}</p>
+                    <p><strong>Is Registered:</strong> ${isRegistered ? '✅ Yes' : '❌ No'}</p>
+                    <p><strong>Status:</strong> ${isRegistered ? 'Email already exists' : 'Email available for registration'}</p>
+                `;
+                
+                showResults(content);
+            } else {
+                showResults('<p class="text-danger">❌ Email Protection System not available</p>');
+            }
+        }
+
+        // Test duplicate signup
+        async function testDuplicateSignup() {
+            addToConsole('🧪 Testing duplicate signup prevention...');
+            
+            const testEmail = 'duplicate@test.com';
+            const testUsername = 'DuplicateUser';
+            const testPassword = 'password123';
+            
+            if (window.EmailProtection && window.EmailProtection.protectedSignup) {
+                // First signup attempt
+                addToConsole('📝 First signup attempt...');
+                const firstAttempt = await window.EmailProtection.protectedSignup(testUsername, testEmail, testPassword);
+                
+                // Second signup attempt (should fail)
+                addToConsole('📝 Second signup attempt (should fail)...');
+                const secondAttempt = await window.EmailProtection.protectedSignup(testUsername + '2', testEmail, testPassword);
+                
+                const content = `
+                    <h6>🔒 Duplicate Signup Test</h6>
+                    <p><strong>Test Email:</strong> ${testEmail}</p>
+                    <p><strong>First Signup:</strong> ${firstAttempt.success ? '✅ Success' : '❌ Failed'}</p>
+                    <p><strong>Second Signup:</strong> ${secondAttempt.success ? '❌ Should have failed!' : '✅ Correctly prevented'}</p>
+                    <p><strong>Protection Status:</strong> ${!secondAttempt.success ? '✅ Working correctly' : '❌ Protection failed'}</p>
+                    <p><strong>Error Message:</strong> ${secondAttempt.message}</p>
+                `;
+                
+                showResults(content);
+            } else {
+                showResults('<p class="text-danger">❌ Email Protection System not available</p>');
+            }
+        }
+
+        // Clear test data
+        function clearTestData() {
+            addToConsole('🗑️ Clearing test data...');
+            
+            if (window.EmailProtection && window.EmailProtection.clearAllRegistrations) {
+                window.EmailProtection.clearAllRegistrations();
+                
+                const content = `
+                    <h6>🗑️ Test Data Cleared</h6>
+                    <p>✅ All registration data has been cleared</p>
+                    <p>✅ Email protection system reset</p>
+                    <p>💡 You can now test fresh signups</p>
+                `;
+                
+                showResults(content);
+            } else {
+                showResults('<p class="text-danger">❌ Email Protection System not available</p>');
+            }
+        }
+
+        // Test signup form submission
+        document.getElementById('test-signup-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('test-username').value.trim();
+            const email = document.getElementById('test-email').value.trim();
+            const password = document.getElementById('test-password').value.trim();
+            
+            addToConsole('🧪 Testing signup with form data...');
+            addToConsole('📝 Username: ' + username);
+            addToConsole('📧 Email: ' + email);
+            addToConsole('🔒 Password length: ' + password.length);
+            
+            if (window.EmailProtection && window.EmailProtection.protectedSignup) {
+                const result = await window.EmailProtection.protectedSignup(username, email, password);
+                
+                const content = `
+                    <h6>📝 Form Signup Test</h6>
+                    <p><strong>Username:</strong> ${username}</p>
+                    <p><strong>Email:</strong> ${email}</p>
+                    <p><strong>Result:</strong> ${result.success ? '✅ Success' : '❌ Failed'}</p>
+                    <p><strong>Message:</strong> ${result.message}</p>
+                    ${result.errors ? `<p><strong>Errors:</strong> ${result.errors.join(', ')}</p>` : ''}
+                `;
+                
+                showResults(content);
+                
+                // Clear form if successful
+                if (result.success) {
+                    document.getElementById('test-signup-form').reset();
+                }
+            } else {
+                showResults('<p class="text-danger">❌ Email Protection System not available</p>');
+            }
+        });
+
+        // Auto-initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            addToConsole('🔒 Email Protection Test page loaded');
+            
+            setTimeout(() => {
+                if (window.EmailProtection) {
+                    addToConsole('✅ Email Protection System detected');
+                    showRegistrationStats();
+                } else {
+                    addToConsole('❌ Email Protection System not detected');
+                }
+            }, 1000);
+        });
+    </script>
+
+</body>
+</html>

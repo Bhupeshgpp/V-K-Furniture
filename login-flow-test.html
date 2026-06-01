@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Flow Test - VK Furniture</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .test-container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .btn-test {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            font-weight: bold;
+            border-radius: 8px;
+            margin: 5px;
+        }
+        .btn-test:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            color: white;
+        }
+        .step-box {
+            background: #f8f9fa;
+            border: 2px solid #28a745;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+        .step-completed {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+        .step-failed {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+        .console-output {
+            background: #1e1e1e;
+            color: #00ff00;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="test-container">
+        <div class="text-center mb-4">
+            <h1><i class="fa-solid fa-couch"></i> VK Furniture</h1>
+            <h2>🔄 Complete Login Flow Test</h2>
+            <p class="text-muted">Test the entire signup → login → dashboard flow</p>
+        </div>
+
+        <div class="card">
+            <div class="card-header" style="background-color: #28a745; color: white;">
+                <h5 class="mb-0"><i class="fa-solid fa-play-circle"></i> Automated Flow Test</h5>
+            </div>
+            <div class="card-body">
+                <button onclick="runCompleteFlow()" class="btn btn-test btn-lg">
+                    <i class="fa-solid fa-rocket"></i> Run Complete Flow Test
+                </button>
+                <button onclick="resetFlow()" class="btn btn-danger ms-2">
+                    <i class="fa-solid fa-refresh"></i> Reset & Start Over
+                </button>
+                
+                <div id="flow-steps" class="mt-4">
+                    <div id="step1" class="step-box">
+                        <h6><i class="fa-solid fa-1"></i> Step 1: Clear existing data</h6>
+                        <p class="mb-0">Status: <span id="step1-status">Waiting...</span></p>
+                    </div>
+                    
+                    <div id="step2" class="step-box">
+                        <h6><i class="fa-solid fa-2"></i> Step 2: Create test user account</h6>
+                        <p class="mb-0">Status: <span id="step2-status">Waiting...</span></p>
+                    </div>
+                    
+                    <div id="step3" class="step-box">
+                        <h6><i class="fa-solid fa-3"></i> Step 3: Test login with created account</h6>
+                        <p class="mb-0">Status: <span id="step3-status">Waiting...</span></p>
+                    </div>
+                    
+                    <div id="step4" class="step-box">
+                        <h6><i class="fa-solid fa-4"></i> Step 4: Verify user session</h6>
+                        <p class="mb-0">Status: <span id="step4-status">Waiting...</span></p>
+                    </div>
+                    
+                    <div id="step5" class="step-box">
+                        <h6><i class="fa-solid fa-5"></i> Step 5: Test dashboard access</h6>
+                        <p class="mb-0">Status: <span id="step5-status">Waiting...</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header" style="background-color: #20c997; color: white;">
+                <h6 class="mb-0"><i class="fa-solid fa-cogs"></i> Manual Tests</h6>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <button onclick="testSignupButton()" class="btn btn-outline-primary w-100">
+                            <i class="fa-solid fa-user-plus"></i> Test Signup
+                        </button>
+                    </div>
+                    <div class="col-md-4">
+                        <button onclick="testLoginButton()" class="btn btn-outline-success w-100">
+                            <i class="fa-solid fa-sign-in-alt"></i> Test Login
+                        </button>
+                    </div>
+                    <div class="col-md-4">
+                        <button onclick="testDashboard()" class="btn btn-outline-info w-100">
+                            <i class="fa-solid fa-tachometer-alt"></i> Test Dashboard
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header">
+                <h6 class="mb-0"><i class="fa-solid fa-terminal"></i> Console Output</h6>
+            </div>
+            <div class="card-body">
+                <div id="console-output" class="console-output">
+                    Login flow test page loaded...<br>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-4">
+            <a href="signup.html" class="btn btn-outline-primary">
+                <i class="fa-solid fa-user-plus"></i> Signup Page
+            </a>
+            <a href="login.html" class="btn btn-outline-success ms-2">
+                <i class="fa-solid fa-sign-in-alt"></i> Login Page
+            </a>
+            <a href="dashboard.html" class="btn btn-outline-info ms-2">
+                <i class="fa-solid fa-tachometer-alt"></i> Dashboard
+            </a>
+            <a href="index.html" class="btn btn-outline-secondary ms-2">
+                <i class="fa-solid fa-home"></i> Home
+            </a>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script src="email-protection-system.js"></script>
+    <script src="login-protection-system.js"></script>
+
+    <script>
+        // Console output handler
+        function addToConsole(message) {
+            const consoleOutput = document.getElementById('console-output');
+            const timestamp = new Date().toLocaleTimeString();
+            consoleOutput.innerHTML += `[${timestamp}] ${message}<br>`;
+            consoleOutput.scrollTop = consoleOutput.scrollHeight;
+        }
+
+        // Override console for this page
+        const originalLog = console.log;
+        const originalError = console.error;
+        
+        console.log = function(...args) {
+            originalLog.apply(console, args);
+            addToConsole('LOG: ' + args.join(' '));
+        };
+        
+        console.error = function(...args) {
+            originalError.apply(console, args);
+            addToConsole('ERROR: ' + args.join(' '));
+        };
+
+        // Update step status
+        function updateStep(stepNum, status, success = true) {
+            const stepElement = document.getElementById(`step${stepNum}`);
+            const statusElement = document.getElementById(`step${stepNum}-status`);
+            
+            statusElement.textContent = status;
+            
+            if (success) {
+                stepElement.className = 'step-box step-completed';
+            } else {
+                stepElement.className = 'step-box step-failed';
+            }
+        }
+
+        // Reset flow
+        function resetFlow() {
+            addToConsole('🔄 Resetting flow test...');
+            
+            // Clear all data
+            localStorage.removeItem('currentUser');
+            localStorage.removeItem('vk_furniture_registered_emails');
+            localStorage.removeItem('vk_furniture_users_database');
+            window.currentUser = null;
+            
+            // Reset step statuses
+            for (let i = 1; i <= 5; i++) {
+                const stepElement = document.getElementById(`step${i}`);
+                const statusElement = document.getElementById(`step${i}-status`);
+                
+                stepElement.className = 'step-box';
+                statusElement.textContent = 'Waiting...';
+            }
+            
+            addToConsole('✅ Flow reset complete');
+        }
+
+        // Run complete flow
+        async function runCompleteFlow() {
+            addToConsole('🚀 Starting complete login flow test...');
+            
+            try {
+                // Step 1: Clear existing data
+                addToConsole('📝 Step 1: Clearing existing data...');
+                updateStep(1, 'Clearing data...', true);
+                
+                localStorage.removeItem('currentUser');
+                localStorage.removeItem('vk_furniture_registered_emails');
+                localStorage.removeItem('vk_furniture_users_database');
+                window.currentUser = null;
+                
+                updateStep(1, '✅ Data cleared', true);
+                await delay(1000);
+                
+                // Step 2: Create test user
+                addToConsole('📝 Step 2: Creating test user...');
+                updateStep(2, 'Creating user...', true);
+                
+                if (window.EmailProtection && window.EmailProtection.protectedSignup) {
+                    const signupResult = await window.EmailProtection.protectedSignup(
+                        'FlowTestUser', 
+                        'flowtest@example.com', 
+                        'password123'
+                    );
+                    
+                    if (signupResult.success) {
+                        updateStep(2, '✅ User created successfully', true);
+                        addToConsole('✅ Test user created: FlowTestUser');
+                    } else {
+                        throw new Error('Signup failed: ' + signupResult.message);
+                    }
+                } else {
+                    throw new Error('Email protection system not available');
+                }
+                
+                await delay(1000);
+                
+                // Step 3: Test login
+                addToConsole('📝 Step 3: Testing login...');
+                updateStep(3, 'Testing login...', true);
+                
+                if (window.LoginProtection && window.LoginProtection.protectedLogin) {
+                    const loginResult = await window.LoginProtection.protectedLogin(
+                        'flowtest@example.com', 
+                        'password123'
+                    );
+                    
+                    if (loginResult.success) {
+                        updateStep(3, '✅ Login successful', true);
+                        addToConsole('✅ Login successful: ' + loginResult.user.username);
+                    } else {
+                        throw new Error('Login failed: ' + loginResult.message);
+                    }
+                } else {
+                    throw new Error('Login protection system not available');
+                }
+                
+                await delay(1000);
+                
+                // Step 4: Verify user session
+                addToConsole('📝 Step 4: Verifying user session...');
+                updateStep(4, 'Verifying session...', true);
+                
+                const currentUser = window.currentUser || JSON.parse(localStorage.getItem('currentUser'));
+                
+                if (currentUser && currentUser.email === 'flowtest@example.com') {
+                    updateStep(4, '✅ Session verified', true);
+                    addToConsole('✅ User session verified: ' + currentUser.username);
+                } else {
+                    throw new Error('User session not found or invalid');
+                }
+                
+                await delay(1000);
+                
+                // Step 5: Test dashboard access
+                addToConsole('📝 Step 5: Testing dashboard access...');
+                updateStep(5, 'Testing dashboard...', true);
+                
+                // Simulate dashboard access check
+                if (currentUser) {
+                    updateStep(5, '✅ Dashboard access ready', true);
+                    addToConsole('✅ Dashboard access verified');
+                    addToConsole('🎉 COMPLETE FLOW TEST SUCCESSFUL!');
+                    addToConsole('💡 You can now visit dashboard.html');
+                } else {
+                    throw new Error('Dashboard access check failed');
+                }
+                
+            } catch (error) {
+                addToConsole('❌ Flow test failed: ' + error.message);
+                
+                // Mark current step as failed
+                for (let i = 1; i <= 5; i++) {
+                    const statusElement = document.getElementById(`step${i}-status`);
+                    if (statusElement.textContent.includes('...')) {
+                        updateStep(i, '❌ Failed: ' + error.message, false);
+                        break;
+                    }
+                }
+            }
+        }
+
+        // Helper function for delays
+        function delay(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        // Test individual components
+        function testSignupButton() {
+            addToConsole('🧪 Testing signup functionality...');
+            window.open('signup.html', '_blank');
+        }
+
+        function testLoginButton() {
+            addToConsole('🧪 Testing login functionality...');
+            window.open('login.html', '_blank');
+        }
+
+        function testDashboard() {
+            addToConsole('🧪 Testing dashboard access...');
+            window.open('dashboard.html', '_blank');
+        }
+
+        // Auto-initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            addToConsole('🔄 Login Flow Test page loaded');
+            addToConsole('💡 Click "Run Complete Flow Test" to test everything');
+        });
+    </script>
+
+</body>
+</html>

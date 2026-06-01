@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin System Test - VK Furniture</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #dc3545 0%, #6f42c1 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .test-container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .btn-test {
+            background: linear-gradient(135deg, #dc3545, #6f42c1);
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            font-weight: bold;
+            border-radius: 8px;
+            margin: 5px;
+        }
+        .btn-test:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            color: white;
+        }
+        .console-output {
+            background: #1e1e1e;
+            color: #00ff00;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 15px;
+        }
+        .status-box {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-weight: 500;
+        }
+        .status-success { background: #d4edda; border: 1px solid #28a745; color: #155724; }
+        .status-error { background: #f8d7da; border: 1px solid #dc3545; color: #721c24; }
+        .status-info { background: #d1ecf1; border: 1px solid #17a2b8; color: #0c5460; }
+        .admin-credentials {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="test-container">
+        <div class="text-center mb-4">
+            <h1><i class="fa-solid fa-shield-halved"></i> VK Furniture</h1>
+            <h2>🔐 Admin System Test</h2>
+            <p class="text-muted">Test admin authentication and dashboard functionality</p>
+        </div>
+
+        <div class="admin-credentials">
+            <h6><i class="fa-solid fa-key"></i> Admin Credentials</h6>
+            <div class="row mb-2">
+                <div class="col-md-12">
+                    <strong>Super Admin:</strong>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <strong>Username:</strong> vkadmin
+                </div>
+                <div class="col-md-4">
+                    <strong>Email:</strong> admin@vkfurniture.com
+                </div>
+                <div class="col-md-4">
+                    <strong>Password:</strong> VKAdmin@2024!
+                </div>
+            </div>
+            <div class="row mb-2">
+                <div class="col-md-12">
+                    <strong>Admin:</strong>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <strong>Username:</strong> DHAYAJAYA1
+                </div>
+                <div class="col-md-4">
+                    <strong>Email:</strong> dhayajaya001@gmail.com
+                </div>
+                <div class="col-md-4">
+                    <strong>Password:</strong> Dhayanithi
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header" style="background-color: #dc3545; color: white;">
+                <h5 class="mb-0"><i class="fa-solid fa-cogs"></i> Admin System Tests</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <button onclick="testAdminConfig()" class="btn btn-test w-100">
+                            <i class="fa-solid fa-cog"></i> Test Config
+                        </button>
+                    </div>
+                    <div class="col-md-4">
+                        <button onclick="testAdminLogin()" class="btn btn-test w-100">
+                            <i class="fa-solid fa-sign-in-alt"></i> Test Login
+                        </button>
+                    </div>
+                    <div class="col-md-4">
+                        <button onclick="testAdminAccess()" class="btn btn-test w-100">
+                            <i class="fa-solid fa-shield-alt"></i> Test Access
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="row mt-3">
+                    <div class="col-md-6">
+                        <button onclick="createTestData()" class="btn btn-outline-primary w-100">
+                            <i class="fa-solid fa-database"></i> Create Test Data
+                        </button>
+                    </div>
+                    <div class="col-md-6">
+                        <button onclick="clearAdminSession()" class="btn btn-outline-danger w-100">
+                            <i class="fa-solid fa-trash"></i> Clear Session
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="test-results" class="mt-3"></div>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header" style="background-color: #6f42c1; color: white;">
+                <h6 class="mb-0"><i class="fa-solid fa-rocket"></i> Quick Access</h6>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <a href="admin-login.html" class="btn btn-outline-primary w-100">
+                            <i class="fa-solid fa-sign-in-alt"></i> Admin Login
+                        </a>
+                    </div>
+                    <div class="col-md-4">
+                        <a href="admin-dashboard.html" class="btn btn-outline-success w-100">
+                            <i class="fa-solid fa-tachometer-alt"></i> Admin Dashboard
+                        </a>
+                    </div>
+                    <div class="col-md-4">
+                        <a href="index.html" class="btn btn-outline-secondary w-100">
+                            <i class="fa-solid fa-home"></i> Main Website
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header">
+                <h6 class="mb-0"><i class="fa-solid fa-terminal"></i> Console Output</h6>
+            </div>
+            <div class="card-body">
+                <div id="console-output" class="console-output">
+                    Admin system test page loaded...<br>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="admin-config.js"></script>
+
+    <script>
+        // Console output handler
+        function addToConsole(message) {
+            const consoleOutput = document.getElementById('console-output');
+            const timestamp = new Date().toLocaleTimeString();
+            consoleOutput.innerHTML += `[${timestamp}] ${message}<br>`;
+            consoleOutput.scrollTop = consoleOutput.scrollHeight;
+        }
+
+        // Override console for this page
+        const originalLog = console.log;
+        const originalError = console.error;
+        
+        console.log = function(...args) {
+            originalLog.apply(console, args);
+            addToConsole('LOG: ' + args.join(' '));
+        };
+        
+        console.error = function(...args) {
+            originalError.apply(console, args);
+            addToConsole('ERROR: ' + args.join(' '));
+        };
+
+        // Show results
+        function showResults(content, type = 'info') {
+            const resultsDiv = document.getElementById('test-results');
+            resultsDiv.className = `status-box status-${type}`;
+            resultsDiv.innerHTML = content;
+        }
+
+        // Test admin configuration
+        function testAdminConfig() {
+            addToConsole('🧪 Testing admin configuration...');
+            
+            if (window.AdminUtils) {
+                addToConsole('✅ AdminUtils available');
+                
+                const config = window.AdminUtils.config;
+                
+                const content = `
+                    <h6>✅ Admin Configuration Test</h6>
+                    <p><strong>AdminUtils:</strong> Available</p>
+                    <p><strong>Username:</strong> ${config.credentials.username}</p>
+                    <p><strong>Email:</strong> ${config.credentials.email}</p>
+                    <p><strong>Permissions:</strong> ${Object.keys(config.permissions).length} permissions</p>
+                    <p><strong>Security:</strong> Session timeout ${config.security.sessionTimeout / 60000} minutes</p>
+                `;
+                
+                showResults(content, 'success');
+            } else {
+                addToConsole('❌ AdminUtils not available');
+                showResults('<h6>❌ Configuration Test Failed</h6><p>AdminUtils not loaded</p>', 'error');
+            }
+        }
+
+        // Test admin login
+        async function testAdminLogin() {
+            addToConsole('🧪 Testing admin login...');
+
+            if (!window.AdminUtils) {
+                showResults('<h6>❌ Login Test Failed</h6><p>AdminUtils not available</p>', 'error');
+                return;
+            }
+
+            try {
+                // Test both admin accounts
+                addToConsole('Testing vkadmin...');
+                const result1 = await window.AdminUtils.adminLogin('vkadmin', 'VKAdmin@2024!');
+
+                if (result1.success) {
+                    addToConsole('✅ vkadmin login successful');
+                    window.AdminUtils.adminLogout(); // Logout to test next admin
+
+                    addToConsole('Testing DHAYAJAYA1...');
+                    const result2 = await window.AdminUtils.adminLogin('DHAYAJAYA1', 'Dhayanithi');
+
+                    if (result2.success) {
+                        addToConsole('✅ DHAYAJAYA1 login successful');
+
+                        const content = `
+                            <h6>✅ Both Admin Logins Successful</h6>
+                            <p><strong>Super Admin (vkadmin):</strong> ✅ Working</p>
+                            <p><strong>Admin (DHAYAJAYA1):</strong> ✅ Working</p>
+                            <p><strong>Current Session:</strong> ${result2.session.username} (${result2.session.role})</p>
+                            <p><strong>Admin ID:</strong> ${result2.session.adminId}</p>
+                            <p><strong>Expires:</strong> ${new Date(result2.session.expiresAt).toLocaleString()}</p>
+                        `;
+
+                        showResults(content, 'success');
+                    } else {
+                        addToConsole('❌ DHAYAJAYA1 login failed: ' + result2.message);
+                        showResults(`<h6>❌ DHAYAJAYA1 Login Failed</h6><p>${result2.message}</p>`, 'error');
+                    }
+                } else {
+                    addToConsole('❌ vkadmin login failed: ' + result1.message);
+                    showResults(`<h6>❌ vkadmin Login Failed</h6><p>${result1.message}</p>`, 'error');
+                }
+            } catch (error) {
+                addToConsole('❌ Login test error: ' + error.message);
+                showResults(`<h6>❌ Login Test Error</h6><p>${error.message}</p>`, 'error');
+            }
+        }
+
+        // Test admin access
+        function testAdminAccess() {
+            addToConsole('🧪 Testing admin access...');
+            
+            if (!window.AdminUtils) {
+                showResults('<h6>❌ Access Test Failed</h6><p>AdminUtils not available</p>', 'error');
+                return;
+            }
+            
+            const isAdmin = window.AdminUtils.isAdmin();
+            const session = window.AdminUtils.getAdminSession();
+            
+            if (isAdmin && session) {
+                addToConsole('✅ Admin access verified');
+                
+                const content = `
+                    <h6>✅ Admin Access Test Successful</h6>
+                    <p><strong>Admin Status:</strong> Authenticated</p>
+                    <p><strong>Username:</strong> ${session.username}</p>
+                    <p><strong>Login Time:</strong> ${new Date(session.loginTime).toLocaleString()}</p>
+                    <p><strong>Session Valid:</strong> Until ${new Date(session.expiresAt).toLocaleString()}</p>
+                `;
+                
+                showResults(content, 'success');
+            } else {
+                addToConsole('❌ Admin access denied');
+                showResults('<h6>❌ Access Test Failed</h6><p>Not logged in as admin</p>', 'error');
+            }
+        }
+
+        // Create test data
+        function createTestData() {
+            addToConsole('🧪 Creating test data...');
+            
+            // Create test users
+            const testUsers = [
+                { id: Date.now() + 1, username: 'testuser1', email: 'test1@example.com', signupTime: new Date().toISOString() },
+                { id: Date.now() + 2, username: 'testuser2', email: 'test2@example.com', signupTime: new Date().toISOString() },
+                { id: Date.now() + 3, username: 'testuser3', email: 'test3@example.com', signupTime: new Date().toISOString() }
+            ];
+            
+            // Save test users
+            localStorage.setItem('vk_furniture_users_database', JSON.stringify(testUsers));
+            localStorage.setItem('vk_furniture_registered_emails', JSON.stringify(['test1@example.com', 'test2@example.com', 'test3@example.com']));
+            
+            // Create test orders
+            const testOrders = [
+                { id: Date.now() + 1, total: 15000, date: new Date().toISOString(), items: [{ name: 'Test Chair', price: 15000 }] },
+                { id: Date.now() + 2, total: 25000, date: new Date().toISOString(), items: [{ name: 'Test Table', price: 25000 }] }
+            ];
+            
+            localStorage.setItem(`orders_${testUsers[0].id}`, JSON.stringify([testOrders[0]]));
+            localStorage.setItem(`orders_${testUsers[1].id}`, JSON.stringify([testOrders[1]]));
+            
+            addToConsole('✅ Test data created');
+            
+            const content = `
+                <h6>✅ Test Data Created</h6>
+                <p><strong>Users:</strong> ${testUsers.length} test users</p>
+                <p><strong>Orders:</strong> ${testOrders.length} test orders</p>
+                <p><strong>Revenue:</strong> ₹${testOrders.reduce((sum, order) => sum + order.total, 0).toLocaleString()}</p>
+                <p>💡 Now you can test the admin dashboard with real data</p>
+            `;
+            
+            showResults(content, 'success');
+        }
+
+        // Clear admin session
+        function clearAdminSession() {
+            addToConsole('🗑️ Clearing admin session...');
+            
+            if (window.AdminUtils) {
+                window.AdminUtils.adminLogout();
+                addToConsole('✅ Admin session cleared');
+                showResults('<h6>✅ Session Cleared</h6><p>Admin session has been cleared</p>', 'info');
+            } else {
+                showResults('<h6>❌ Clear Failed</h6><p>AdminUtils not available</p>', 'error');
+            }
+        }
+
+        // Auto-initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            addToConsole('🔐 Admin System Test page loaded');
+            
+            setTimeout(() => {
+                testAdminConfig();
+            }, 1000);
+        });
+    </script>
+
+</body>
+</html>

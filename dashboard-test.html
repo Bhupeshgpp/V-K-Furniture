@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Test - VK Furniture</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .test-container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .btn-test {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            font-weight: bold;
+            border-radius: 8px;
+            margin: 5px;
+        }
+        .btn-test:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            color: white;
+        }
+        .console-output {
+            background: #1e1e1e;
+            color: #00ff00;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 15px;
+        }
+        .status-box {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-weight: 500;
+        }
+        .status-success { background: #d4edda; border: 1px solid #28a745; color: #155724; }
+        .status-error { background: #f8d7da; border: 1px solid #dc3545; color: #721c24; }
+        .status-info { background: #d1ecf1; border: 1px solid #17a2b8; color: #0c5460; }
+    </style>
+</head>
+<body>
+
+    <div class="test-container">
+        <div class="text-center mb-4">
+            <h1><i class="fa-solid fa-couch"></i> VK Furniture</h1>
+            <h2>🏠 Dashboard Test & Debug</h2>
+            <p class="text-muted">Test dashboard access and user authentication</p>
+        </div>
+
+        <div class="card">
+            <div class="card-header" style="background-color: #28a745; color: white;">
+                <h5 class="mb-0"><i class="fa-solid fa-tools"></i> Dashboard Tests</h5>
+            </div>
+            <div class="card-body">
+                <button onclick="checkUserStatus()" class="btn btn-test">
+                    <i class="fa-solid fa-user-check"></i> Check User Status
+                </button>
+                <button onclick="createTestUser()" class="btn btn-test">
+                    <i class="fa-solid fa-user-plus"></i> Create Test User
+                </button>
+                <button onclick="testDashboardAccess()" class="btn btn-test">
+                    <i class="fa-solid fa-tachometer-alt"></i> Test Dashboard Access
+                </button>
+                <button onclick="clearUserData()" class="btn btn-danger">
+                    <i class="fa-solid fa-trash"></i> Clear User Data
+                </button>
+                
+                <div id="test-results" class="status-box mt-3" style="display: none;">
+                    <h6>Test Results:</h6>
+                    <div id="results-content"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header" style="background-color: #20c997; color: white;">
+                <h6 class="mb-0"><i class="fa-solid fa-sign-in-alt"></i> Quick Login Test</h6>
+            </div>
+            <div class="card-body">
+                <form id="quick-login-form">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <input type="text" class="form-control" id="test-username" 
+                                   placeholder="Username" value="testuser">
+                        </div>
+                        <div class="col-md-4">
+                            <input type="email" class="form-control" id="test-email" 
+                                   placeholder="Email" value="test@example.com">
+                        </div>
+                        <div class="col-md-4">
+                            <input type="password" class="form-control" id="test-password" 
+                                   placeholder="Password" value="password123">
+                        </div>
+                    </div>
+                    <div class="text-center mt-3">
+                        <button type="submit" class="btn btn-test">
+                            <i class="fa-solid fa-sign-in-alt"></i> Quick Login & Test Dashboard
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header">
+                <h6 class="mb-0"><i class="fa-solid fa-terminal"></i> Console Output</h6>
+            </div>
+            <div class="card-body">
+                <div id="console-output" class="console-output">
+                    Dashboard test page loaded...<br>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-4">
+            <a href="dashboard.html" class="btn btn-outline-primary">
+                <i class="fa-solid fa-tachometer-alt"></i> Open Dashboard
+            </a>
+            <a href="login.html" class="btn btn-outline-success ms-2">
+                <i class="fa-solid fa-sign-in-alt"></i> Login Page
+            </a>
+            <a href="index.html" class="btn btn-outline-secondary ms-2">
+                <i class="fa-solid fa-home"></i> Home
+            </a>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script src="email-protection-system.js"></script>
+    <script src="login-protection-system.js"></script>
+
+    <script>
+        // Console output handler
+        function addToConsole(message) {
+            const consoleOutput = document.getElementById('console-output');
+            const timestamp = new Date().toLocaleTimeString();
+            consoleOutput.innerHTML += `[${timestamp}] ${message}<br>`;
+            consoleOutput.scrollTop = consoleOutput.scrollHeight;
+        }
+
+        // Override console for this page
+        const originalLog = console.log;
+        const originalError = console.error;
+        
+        console.log = function(...args) {
+            originalLog.apply(console, args);
+            addToConsole('LOG: ' + args.join(' '));
+        };
+        
+        console.error = function(...args) {
+            originalError.apply(console, args);
+            addToConsole('ERROR: ' + args.join(' '));
+        };
+
+        // Show results
+        function showResults(content, type = 'info') {
+            const resultsDiv = document.getElementById('test-results');
+            const contentDiv = document.getElementById('results-content');
+            resultsDiv.className = `status-box status-${type}`;
+            contentDiv.innerHTML = content;
+            resultsDiv.style.display = 'block';
+        }
+
+        // Check user status
+        function checkUserStatus() {
+            addToConsole('🔍 Checking user status...');
+            
+            const currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+            const globalUser = window.currentUser || null;
+            
+            let content = `
+                <h6>👤 User Status Check</h6>
+                <p><strong>localStorage currentUser:</strong> ${currentUser ? '✅ Found' : '❌ Not found'}</p>
+                <p><strong>window.currentUser:</strong> ${globalUser ? '✅ Found' : '❌ Not found'}</p>
+            `;
+            
+            if (currentUser) {
+                content += `
+                    <p><strong>User Details:</strong></p>
+                    <ul>
+                        <li>Username: ${currentUser.username}</li>
+                        <li>Email: ${currentUser.email}</li>
+                        <li>ID: ${currentUser.id}</li>
+                        <li>Signup Time: ${currentUser.signupTime || 'Not set'}</li>
+                    </ul>
+                `;
+            }
+            
+            const type = currentUser ? 'success' : 'error';
+            showResults(content, type);
+        }
+
+        // Create test user
+        function createTestUser() {
+            addToConsole('👤 Creating test user...');
+            
+            const testUser = {
+                id: Date.now(),
+                username: 'TestUser',
+                email: 'test@example.com',
+                signupTime: new Date().toISOString()
+            };
+            
+            // Set user in both places
+            localStorage.setItem('currentUser', JSON.stringify(testUser));
+            window.currentUser = testUser;
+            
+            addToConsole('✅ Test user created');
+            
+            const content = `
+                <h6>✅ Test User Created</h6>
+                <p><strong>Username:</strong> ${testUser.username}</p>
+                <p><strong>Email:</strong> ${testUser.email}</p>
+                <p><strong>ID:</strong> ${testUser.id}</p>
+                <p>💡 You can now test dashboard access</p>
+            `;
+            
+            showResults(content, 'success');
+        }
+
+        // Test dashboard access
+        function testDashboardAccess() {
+            addToConsole('🏠 Testing dashboard access...');
+            
+            const currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+            
+            if (!currentUser) {
+                const content = `
+                    <h6>❌ Dashboard Access Test Failed</h6>
+                    <p>No user logged in</p>
+                    <p>💡 Create a test user first or login</p>
+                `;
+                showResults(content, 'error');
+                return;
+            }
+            
+            // Test dashboard access
+            addToConsole('✅ User found, testing dashboard...');
+            
+            const content = `
+                <h6>✅ Dashboard Access Test</h6>
+                <p><strong>User:</strong> ${currentUser.username}</p>
+                <p><strong>Email:</strong> ${currentUser.email}</p>
+                <p><strong>Status:</strong> ✅ Should be able to access dashboard</p>
+                <p><a href="dashboard.html" class="btn btn-primary btn-sm">Open Dashboard</a></p>
+            `;
+            
+            showResults(content, 'success');
+        }
+
+        // Clear user data
+        function clearUserData() {
+            addToConsole('🗑️ Clearing user data...');
+            
+            localStorage.removeItem('currentUser');
+            window.currentUser = null;
+            
+            const content = `
+                <h6>🗑️ User Data Cleared</h6>
+                <p>✅ localStorage cleared</p>
+                <p>✅ window.currentUser cleared</p>
+                <p>💡 Dashboard access should now be blocked</p>
+            `;
+            
+            showResults(content, 'info');
+        }
+
+        // Quick login form
+        document.getElementById('quick-login-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('test-username').value.trim();
+            const email = document.getElementById('test-email').value.trim();
+            const password = document.getElementById('test-password').value.trim();
+            
+            addToConsole('🔐 Quick login test...');
+            
+            // Create user for testing
+            const testUser = {
+                id: Date.now(),
+                username: username,
+                email: email,
+                signupTime: new Date().toISOString()
+            };
+            
+            // Set user
+            localStorage.setItem('currentUser', JSON.stringify(testUser));
+            window.currentUser = testUser;
+            
+            addToConsole('✅ Quick login successful');
+            
+            const content = `
+                <h6>✅ Quick Login Successful</h6>
+                <p><strong>Username:</strong> ${username}</p>
+                <p><strong>Email:</strong> ${email}</p>
+                <p>🎉 You can now access the dashboard!</p>
+                <p><a href="dashboard.html" class="btn btn-success btn-sm">Open Dashboard Now</a></p>
+            `;
+            
+            showResults(content, 'success');
+        });
+
+        // Auto-initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            addToConsole('🏠 Dashboard Test page loaded');
+            
+            setTimeout(() => {
+                checkUserStatus();
+            }, 1000);
+        });
+    </script>
+
+</body>
+</html>

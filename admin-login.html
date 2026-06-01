@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - VK Furniture</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #dc3545 0%, #6f42c1 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+        
+        .admin-login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .admin-login-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            padding: 50px;
+            max-width: 450px;
+            width: 100%;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .admin-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .admin-header h1 {
+            color: #dc3545;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .admin-header .badge {
+            background: linear-gradient(135deg, #dc3545, #6f42c1);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+        
+        .form-control {
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 15px 20px;
+            font-size: 16px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: #dc3545;
+            box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+        }
+        
+        .btn-admin-login {
+            background: linear-gradient(135deg, #dc3545, #6f42c1);
+            border: none;
+            color: white;
+            padding: 15px 30px;
+            font-weight: bold;
+            border-radius: 10px;
+            width: 100%;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-admin-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(220, 53, 69, 0.3);
+            color: white;
+        }
+        
+        .security-notice {
+            background: rgba(220, 53, 69, 0.1);
+            border: 1px solid rgba(220, 53, 69, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 30px;
+            text-align: center;
+            font-size: 12px;
+            color: #721c24;
+        }
+        
+        .alert {
+            border-radius: 10px;
+            border: none;
+            margin-bottom: 20px;
+        }
+        
+        .back-link {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+        
+        .back-link:hover {
+            opacity: 1;
+            color: white;
+        }
+        
+        .admin-shield {
+            font-size: 60px;
+            color: #dc3545;
+            margin-bottom: 20px;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .admin-shield {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="back-link">
+        <i class="fa-solid fa-arrow-left"></i> Back to Website
+    </a>
+
+    <div class="admin-login-container">
+        <div class="admin-login-card">
+            <div class="admin-header">
+                <i class="fa-solid fa-shield-halved admin-shield"></i>
+                <h1>Admin Access</h1>
+                <span class="badge">VK FURNITURE ADMINISTRATION</span>
+            </div>
+            
+            <div id="alert-container"></div>
+            
+            <form id="admin-login-form" onsubmit="event.preventDefault(); handleAdminLogin();">
+                <div class="mb-3">
+                    <div class="input-group">
+                        <span class="input-group-text" style="background: #f8f9fa; border: 2px solid #e9ecef; border-right: none;">
+                            <i class="fa-solid fa-user-shield"></i>
+                        </span>
+                        <input type="text" class="form-control" id="admin-username" 
+                               placeholder="Admin Username or Email" required 
+                               style="border-left: none;">
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <div class="input-group">
+                        <span class="input-group-text" style="background: #f8f9fa; border: 2px solid #e9ecef; border-right: none;">
+                            <i class="fa-solid fa-lock"></i>
+                        </span>
+                        <input type="password" class="form-control" id="admin-password" 
+                               placeholder="Admin Password" required 
+                               style="border-left: none;">
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-admin-login">
+                    <i class="fa-solid fa-sign-in-alt"></i> ADMIN LOGIN
+                </button>
+            </form>
+            
+            <div class="security-notice">
+                <i class="fa-solid fa-exclamation-triangle"></i>
+                <strong>RESTRICTED ACCESS</strong><br>
+                This area is for authorized administrators only.<br>
+                All access attempts are logged and monitored.
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="admin-config.js"></script>
+
+    <script>
+        // Show alert message
+        function showAlert(message, type = 'danger') {
+            const alertContainer = document.getElementById('alert-container');
+            alertContainer.innerHTML = `
+                <div class="alert alert-${type}" role="alert">
+                    <i class="fa-solid fa-${type === 'success' ? 'check-circle' : 'exclamation-triangle'}"></i>
+                    ${message}
+                </div>
+            `;
+            
+            // Auto-hide success messages
+            if (type === 'success') {
+                setTimeout(() => {
+                    alertContainer.innerHTML = '';
+                }, 3000);
+            }
+        }
+
+        // Handle admin login
+        async function handleAdminLogin() {
+            console.log('🔐 Admin login attempt...');
+            
+            const username = document.getElementById('admin-username').value.trim();
+            const password = document.getElementById('admin-password').value.trim();
+            
+            if (!username || !password) {
+                showAlert('Please enter both username and password');
+                return;
+            }
+            
+            // Show loading state
+            const submitBtn = document.querySelector('.btn-admin-login');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> AUTHENTICATING...';
+            submitBtn.disabled = true;
+            
+            try {
+                // Use admin login function
+                const result = await window.AdminUtils.adminLogin(username, password);
+                
+                if (result.success) {
+                    showAlert('Admin login successful! Redirecting...', 'success');
+                    console.log('✅ Admin login successful');
+                    
+                    // Redirect to admin dashboard
+                    setTimeout(() => {
+                        window.location.href = 'admin-dashboard.html';
+                    }, 1500);
+                    
+                } else {
+                    showAlert(result.message || 'Invalid admin credentials');
+                    console.error('❌ Admin login failed:', result.message);
+                }
+                
+            } catch (error) {
+                showAlert('Login error: ' + error.message);
+                console.error('❌ Admin login error:', error);
+            } finally {
+                // Restore button state
+                setTimeout(() => {
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                }, 1000);
+            }
+        }
+
+        // Check if already logged in as admin
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🔐 Admin login page loaded');
+            
+            // Check if already logged in
+            if (window.AdminUtils && window.AdminUtils.isAdmin()) {
+                console.log('✅ Already logged in as admin, redirecting...');
+                showAlert('Already logged in as admin. Redirecting...', 'success');
+                setTimeout(() => {
+                    window.location.href = 'admin-dashboard.html';
+                }, 1500);
+            }
+            
+            // Add enter key support
+            document.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    handleAdminLogin();
+                }
+            });
+            
+            // Security: Clear form on page unload
+            window.addEventListener('beforeunload', function() {
+                document.getElementById('admin-username').value = '';
+                document.getElementById('admin-password').value = '';
+            });
+        });
+
+        // Security: Disable right-click and F12
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+        });
+        
+        document.addEventListener('keydown', function(e) {
+            // Disable F12, Ctrl+Shift+I, Ctrl+U
+            if (e.key === 'F12' || 
+                (e.ctrlKey && e.shiftKey && e.key === 'I') ||
+                (e.ctrlKey && e.key === 'u')) {
+                e.preventDefault();
+            }
+        });
+    </script>
+
+</body>
+</html>

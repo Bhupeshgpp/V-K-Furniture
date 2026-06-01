@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Email Test - VK Furniture</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .test-container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .logo h1 {
+            color: #1c1c50;
+            font-weight: bold;
+            margin: 0;
+        }
+        .test-form {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .btn-test {
+            background: linear-gradient(135deg, #1c1c50, #2d2d70);
+            border: none;
+            padding: 12px 30px;
+            font-weight: bold;
+            border-radius: 8px;
+        }
+        .btn-test:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .result-box {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+        }
+        .result-success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+        .result-error {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+        .result-info {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+            color: #0c5460;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="test-container">
+        <div class="logo">
+            <h1><i class="fa-solid fa-couch"></i> VK Furniture</h1>
+            <p class="text-muted">Email System Test</p>
+        </div>
+
+        <div class="test-form">
+            <h4><i class="fa-solid fa-envelope"></i> Test Welcome Email</h4>
+            <p class="text-muted">Enter your details to test the welcome email system:</p>
+            
+            <form id="simple-test-form">
+                <div class="mb-3">
+                    <label for="test-name" class="form-label">Your Name:</label>
+                    <input type="text" class="form-control" id="test-name" placeholder="Enter your name" required>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="test-email" class="form-label">Your Email:</label>
+                    <input type="email" class="form-control" id="test-email" placeholder="Enter your email address" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-test w-100">
+                    <i class="fa-solid fa-paper-plane"></i> Send Test Welcome Email
+                </button>
+            </form>
+            
+            <div id="test-result" class="result-box"></div>
+        </div>
+
+        <div class="alert alert-info">
+            <h6><i class="fa-solid fa-info-circle"></i> How it works:</h6>
+            <ul class="mb-0">
+                <li>Enter your real email address</li>
+                <li>Click "Send Test Welcome Email"</li>
+                <li>Check your inbox (and spam folder)</li>
+                <li>Email should arrive within 1-2 minutes</li>
+            </ul>
+        </div>
+
+        <div class="text-center mt-4">
+            <a href="index.html" class="btn btn-outline-secondary">
+                <i class="fa-solid fa-home"></i> Back to Home
+            </a>
+            <a href="signup.html" class="btn btn-outline-primary ms-2">
+                <i class="fa-solid fa-user-plus"></i> Try Signup
+            </a>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script src="script.js"></script>
+    <script src="email-config.js"></script>
+    <script src="email-service.js"></script>
+    <script src="email-setup-working.js"></script>
+    <script src="email-direct.js"></script>
+    <script src="email-working-fix.js"></script>
+    <script src="email-instant.js"></script>
+
+    <script>
+        document.getElementById('simple-test-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('test-name').value.trim();
+            const email = document.getElementById('test-email').value.trim();
+            const resultDiv = document.getElementById('test-result');
+            
+            // Validate inputs
+            if (!name || !email) {
+                showResult('Please fill in all fields', 'error');
+                return;
+            }
+            
+            // Validate email format
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                showResult('Please enter a valid email address', 'error');
+                return;
+            }
+            
+            // Show loading
+            showResult('<i class="fa-solid fa-spinner fa-spin"></i> Sending welcome email...', 'info');
+            
+            try {
+                console.log('🧪 Starting simple email test...');
+                
+                const testUser = {
+                    username: name,
+                    email: email,
+                    id: Date.now(),
+                    signupTime: new Date().toISOString()
+                };
+                
+                console.log('👤 Test user:', testUser);
+                
+                let result = null;
+                let emailSent = false;
+                
+                // Try direct email system first
+                if (window.DirectEmailSystem && typeof window.DirectEmailSystem.sendDirectWelcomeEmail === 'function') {
+                    console.log('📧 Using DirectEmailSystem');
+                    result = await window.DirectEmailSystem.sendDirectWelcomeEmail(testUser);
+                    emailSent = result && result.success && result.emailSent;
+                    console.log('📧 DirectEmailSystem result:', result);
+                }
+                // Fallback to working email system
+                else if (window.WorkingEmailSystem && typeof window.WorkingEmailSystem.sendRealWelcomeEmail === 'function') {
+                    console.log('📧 Using WorkingEmailSystem');
+                    result = await window.WorkingEmailSystem.sendRealWelcomeEmail(testUser);
+                    emailSent = result && result.success && result.emailSent;
+                    console.log('📧 WorkingEmailSystem result:', result);
+                }
+                // Final fallback to original email service
+                else if (window.EmailService && typeof window.EmailService.sendWelcomeEmail === 'function') {
+                    console.log('📧 Using EmailService');
+                    result = await window.EmailService.sendWelcomeEmail(testUser);
+                    emailSent = result && result.success;
+                    console.log('📧 EmailService result:', result);
+                } else {
+                    throw new Error('No email service available');
+                }
+                
+                if (emailSent) {
+                    showResult(`✅ Success! Welcome email sent to ${email}. Check your inbox (and spam folder).`, 'success');
+                } else if (result) {
+                    showResult(`⚠️ Email sent in demo mode: ${result.message}`, 'info');
+                } else {
+                    showResult('❌ Failed to send email. Please try again.', 'error');
+                }
+                
+            } catch (error) {
+                console.error('❌ Email test error:', error);
+                showResult(`❌ Error: ${error.message}`, 'error');
+            }
+        });
+        
+        function showResult(message, type) {
+            const resultDiv = document.getElementById('test-result');
+            resultDiv.className = `result-box result-${type}`;
+            resultDiv.innerHTML = message;
+            resultDiv.style.display = 'block';
+            
+            // Auto-hide after 10 seconds for success messages
+            if (type === 'success') {
+                setTimeout(() => {
+                    resultDiv.style.display = 'none';
+                }, 10000);
+            }
+        }
+        
+        // Auto-populate with example data
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('test-name').value = 'Test User';
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EmailJS Setup Guide - VK Furniture</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .setup-container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .step-card {
+            background: #f8f9fa;
+            border-left: 4px solid #1c1c50;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+        .step-number {
+            background: #1c1c50;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+        .code-block {
+            background: #1e1e1e;
+            color: #00ff00;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+        .btn-setup {
+            background: linear-gradient(135deg, #1c1c50, #2d2d70);
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            font-weight: bold;
+            border-radius: 8px;
+        }
+        .btn-setup:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            color: white;
+        }
+        .alert-custom {
+            border-left: 4px solid #28a745;
+            background: #d4edda;
+            border-color: #c3e6cb;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="setup-container">
+        <div class="text-center mb-4">
+            <h1><i class="fa-solid fa-couch"></i> VK Furniture</h1>
+            <h2>📧 EmailJS Setup Guide</h2>
+            <p class="text-muted">Get real email delivery working in 5 minutes</p>
+        </div>
+
+        <div class="alert alert-custom">
+            <h5><i class="fa-solid fa-info-circle"></i> Why This Setup is Needed</h5>
+            <p class="mb-0">The current system shows "Email Sent in Demo Mode" because EmailJS requires real account credentials. This guide will help you set up a free EmailJS account to send actual emails.</p>
+        </div>
+
+        <!-- Step 1 -->
+        <div class="step-card">
+            <h5><span class="step-number">1</span>Create EmailJS Account</h5>
+            <p>Go to <a href="https://www.emailjs.com/" target="_blank">https://www.emailjs.com/</a> and create a free account.</p>
+            <ul>
+                <li>Click "Sign Up"</li>
+                <li>Enter your email and password</li>
+                <li>Verify your email address</li>
+                <li>Login to your dashboard</li>
+            </ul>
+            <a href="https://www.emailjs.com/" target="_blank" class="btn btn-setup">
+                <i class="fa-solid fa-external-link-alt"></i> Open EmailJS
+            </a>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step-card">
+            <h5><span class="step-number">2</span>Add Email Service</h5>
+            <p>Connect your email provider (Gmail recommended):</p>
+            <ol>
+                <li>Click <strong>"Email Services"</strong> in the sidebar</li>
+                <li>Click <strong>"Add New Service"</strong></li>
+                <li>Choose <strong>"Gmail"</strong></li>
+                <li>Click <strong>"Connect Account"</strong> and follow the OAuth flow</li>
+                <li><strong>Copy your Service ID</strong> (looks like: service_abc123)</li>
+            </ol>
+            <div class="alert alert-info">
+                <strong>Note:</strong> Your Service ID will look like <code>service_abc123</code>
+            </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step-card">
+            <h5><span class="step-number">3</span>Create Email Template</h5>
+            <p>Create a template for welcome emails:</p>
+            <ol>
+                <li>Click <strong>"Email Templates"</strong> in the sidebar</li>
+                <li>Click <strong>"Create New Template"</strong></li>
+                <li>Set the <strong>Subject</strong> to:</li>
+            </ol>
+            <div class="code-block">Welcome to VK Furniture, {{to_name}}!</div>
+            <p>Set the <strong>Content</strong> to:</p>
+            <div class="code-block">Dear {{to_name}},
+
+{{message}}
+
+Best regards,
+{{from_name}}
+
+---
+This email was sent to {{to_email}}
+Reply to: {{reply_to}}</div>
+            <ol start="4">
+                <li>Save the template</li>
+                <li><strong>Copy your Template ID</strong> (looks like: template_xyz789)</li>
+            </ol>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="step-card">
+            <h5><span class="step-number">4</span>Get Public Key</h5>
+            <p>Get your account's public key:</p>
+            <ol>
+                <li>Click <strong>"Account"</strong> in the sidebar</li>
+                <li>Find the <strong>"Public Key"</strong> section</li>
+                <li><strong>Copy your Public Key</strong> (looks like: user_abcdefghijk)</li>
+            </ol>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="step-card">
+            <h5><span class="step-number">5</span>Configure VK Furniture System</h5>
+            <p>Now configure the VK Furniture email system with your credentials:</p>
+            <ol>
+                <li>Open the browser console (Press <kbd>F12</kbd>)</li>
+                <li>Run this command with your actual credentials:</li>
+            </ol>
+            <div class="code-block">updateEmailConfig("your_service_id", "your_public_key", "your_template_id")</div>
+            <p><strong>Example:</strong></p>
+            <div class="code-block">updateEmailConfig("service_abc123", "user_abcdefghijk", "template_xyz789")</div>
+        </div>
+
+        <!-- Step 6 -->
+        <div class="step-card">
+            <h5><span class="step-number">6</span>Test Email Delivery</h5>
+            <p>Test that emails are working:</p>
+            <ol>
+                <li>In the browser console, run:</li>
+            </ol>
+            <div class="code-block">testRealEmail("your-email@gmail.com")</div>
+            <ol start="2">
+                <li>Check your email inbox (and spam folder)</li>
+                <li>You should receive a welcome email within 1-2 minutes</li>
+            </ol>
+        </div>
+
+        <!-- Quick Commands -->
+        <div class="card mt-4">
+            <div class="card-header" style="background-color: #1c1c50; color: white;">
+                <h5 class="mb-0"><i class="fa-solid fa-terminal"></i> Console Commands</h5>
+            </div>
+            <div class="card-body">
+                <p>Use these commands in the browser console (F12):</p>
+                <div class="code-block">// Show setup instructions
+setupRealEmailJS()
+
+// Update configuration
+updateEmailConfig("service_id", "public_key", "template_id")
+
+// Test email delivery
+testRealEmail("your-email@gmail.com")
+
+// Check configuration status
+checkRealEmailConfig()
+
+// Enable real email system
+enableRealEmailSystem()</div>
+            </div>
+        </div>
+
+        <!-- Success -->
+        <div class="alert alert-success mt-4">
+            <h5><i class="fa-solid fa-check-circle"></i> Success!</h5>
+            <p>Once configured, the VK Furniture email system will:</p>
+            <ul class="mb-0">
+                <li>✅ Send real emails to users' inboxes</li>
+                <li>✅ Show "Email sent successfully" instead of "Demo Mode"</li>
+                <li>✅ Work for signup welcome emails</li>
+                <li>✅ Deliver professional VK Furniture branded emails</li>
+            </ul>
+        </div>
+
+        <div class="text-center mt-4">
+            <a href="email-final-test.html" class="btn btn-setup">
+                <i class="fa-solid fa-envelope"></i> Test Email System
+            </a>
+            <a href="signup.html" class="btn btn-outline-primary ms-2">
+                <i class="fa-solid fa-user-plus"></i> Try Signup
+            </a>
+            <a href="index.html" class="btn btn-outline-secondary ms-2">
+                <i class="fa-solid fa-home"></i> Back to Home
+            </a>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script src="email-real-setup.js"></script>
+
+    <script>
+        // Auto-show setup instructions in console
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                console.log('📧 EmailJS Setup Guide Loaded!');
+                console.log('💡 Run: setupRealEmailJS() for detailed instructions');
+            }, 1000);
+        });
+    </script>
+
+</body>
+</html>

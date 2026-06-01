@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Status - VK Furniture</title>
+    <link rel="shortcut icon" type="image" href="./Images/Logo3.jpeg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- top navbar -->
+    <div class="top-navbar">
+        <div class="top-icons">
+            <i class="fa-brands fa-twitter"></i>
+            <i class="fa-brands fa-facebook-f"></i>
+            <i class="fa-brands fa-instagram"></i>
+        </div>
+        <div class="title">
+            <h2>V K Furniture</h2>
+        </div>
+        <div class="other-links">
+            <button id="btn-login"><a href="login.html">Login</a></button>
+            <button id="btn-signup"><a href="signup.html">Sign up</a></button>
+            <i class="fa-solid fa-user"></i>
+            <i class="fa-solid fa-cart-shopping"></i>
+        </div>
+    </div>
+
+    <!-- navbar -->
+    <nav class="navbar navbar-expand-lg" id="navbar">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="#"><img src="./Images/Logo1.jpeg" alt="" width="120px"></a>
+          <div class="collapse navbar-collapse">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+              <li class="nav-item">
+                <a class="nav-link" href="index.html">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="email-demo.html">📧 Email Demo</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="email-setup.html">⚙️ Email Setup</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+    </nav>
+
+    <!-- Email Status Content -->
+    <div class="container" style="margin-top: 50px; min-height: 70vh;">
+        <h1 class="text-center mb-4" style="color: #1c1c50; font-weight: bold;">📊 Email Service Status</h1>
+        
+        <!-- Status Overview -->
+        <div class="row mb-4">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header" id="status-header" style="background-color: #6c757d; color: white;">
+                        <h5 class="mb-0"><i class="fa-solid fa-circle-info"></i> Service Status: <span id="status-text">Loading...</span></h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-3 text-center">
+                                <div id="config-status" class="status-indicator">
+                                    <i class="fa-solid fa-cog" style="font-size: 30px; color: #6c757d;"></i>
+                                    <h6 class="mt-2">Configuration</h6>
+                                    <span class="badge bg-secondary">Unknown</span>
+                                </div>
+                            </div>
+                            <div class="col-md-3 text-center">
+                                <div id="emailjs-status" class="status-indicator">
+                                    <i class="fa-solid fa-code" style="font-size: 30px; color: #6c757d;"></i>
+                                    <h6 class="mt-2">EmailJS Library</h6>
+                                    <span class="badge bg-secondary">Unknown</span>
+                                </div>
+                            </div>
+                            <div class="col-md-3 text-center">
+                                <div id="service-status" class="status-indicator">
+                                    <i class="fa-solid fa-server" style="font-size: 30px; color: #6c757d;"></i>
+                                    <h6 class="mt-2">Email Service</h6>
+                                    <span class="badge bg-secondary">Unknown</span>
+                                </div>
+                            </div>
+                            <div class="col-md-3 text-center">
+                                <div id="delivery-status" class="status-indicator">
+                                    <i class="fa-solid fa-paper-plane" style="font-size: 30px; color: #6c757d;"></i>
+                                    <h6 class="mt-2">Email Delivery</h6>
+                                    <span class="badge bg-secondary">Unknown</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Configuration Details -->
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header" style="background-color: #1c1c50; color: white;">
+                        <h5 class="mb-0"><i class="fa-solid fa-list"></i> Configuration Details</h5>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-sm">
+                            <tr>
+                                <td><strong>Service ID:</strong></td>
+                                <td><code id="config-service-id">-</code></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Provider:</strong></td>
+                                <td><span id="config-provider">-</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Mode:</strong></td>
+                                <td><span id="config-mode" class="badge">-</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Setup Date:</strong></td>
+                                <td><span id="config-setup-date">-</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Welcome Template:</strong></td>
+                                <td><code id="config-welcome-template">-</code></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Login Template:</strong></td>
+                                <td><code id="config-login-template">-</code></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header" style="background-color: #28a745; color: white;">
+                        <h5 class="mb-0"><i class="fa-solid fa-tools"></i> Quick Actions</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-primary" onclick="openSetupWizard()">
+                                <i class="fa-solid fa-magic-wand-sparkles"></i> Setup Wizard
+                            </button>
+                            <button class="btn btn-info" onclick="testEmailService()">
+                                <i class="fa-solid fa-vial"></i> Test Email Service
+                            </button>
+                            <button class="btn btn-warning" onclick="refreshStatus()">
+                                <i class="fa-solid fa-refresh"></i> Refresh Status
+                            </button>
+                            <button class="btn btn-secondary" onclick="exportConfig()">
+                                <i class="fa-solid fa-download"></i> Export Config
+                            </button>
+                            <button class="btn btn-danger" onclick="resetToDemo()">
+                                <i class="fa-solid fa-undo"></i> Reset to Demo
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Test Email Section -->
+        <div class="row mb-4">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header" style="background-color: #007bff; color: white;">
+                        <h5 class="mb-0"><i class="fa-solid fa-envelope-circle-check"></i> Test Email Delivery</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <input type="email" class="form-control" id="test-email" placeholder="Enter your email address to test">
+                            </div>
+                            <div class="col-md-4">
+                                <button class="btn btn-success w-100" onclick="sendTestEmail()">
+                                    <i class="fa-solid fa-paper-plane"></i> Send Test Email
+                                </button>
+                            </div>
+                        </div>
+                        <div id="test-result" class="mt-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Help Section -->
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header" style="background-color: #6f42c1; color: white;">
+                        <h5 class="mb-0"><i class="fa-solid fa-question-circle"></i> Need Help?</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-4 text-center">
+                                <i class="fa-solid fa-book" style="font-size: 30px; color: #6f42c1; margin-bottom: 10px;"></i>
+                                <h6>Setup Guide</h6>
+                                <p class="text-muted">Step-by-step instructions for EmailJS setup</p>
+                                <a href="email-setup.html" class="btn btn-outline-primary btn-sm">View Guide</a>
+                            </div>
+                            <div class="col-md-4 text-center">
+                                <i class="fa-solid fa-play-circle" style="font-size: 30px; color: #6f42c1; margin-bottom: 10px;"></i>
+                                <h6>Demo Mode</h6>
+                                <p class="text-muted">Test email functionality without real delivery</p>
+                                <a href="email-demo.html" class="btn btn-outline-primary btn-sm">Try Demo</a>
+                            </div>
+                            <div class="col-md-4 text-center">
+                                <i class="fa-solid fa-external-link" style="font-size: 30px; color: #6f42c1; margin-bottom: 10px;"></i>
+                                <h6>EmailJS Docs</h6>
+                                <p class="text-muted">Official EmailJS documentation</p>
+                                <a href="https://www.emailjs.com/docs/" target="_blank" class="btn btn-outline-primary btn-sm">Visit Docs</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script src="script.js"></script>
+    <script src="email-config.js"></script>
+    <script src="email-service.js"></script>
+    <script>
+        // Load status on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(refreshStatus, 500); // Wait for services to load
+        });
+
+        function refreshStatus() {
+            const status = window.EmailService?.getEmailServiceStatus() || {
+                configured: false,
+                mode: 'unknown',
+                serviceId: 'unknown',
+                provider: 'unknown'
+            };
+
+            updateStatusDisplay(status);
+            updateConfigDetails(status);
+        }
+
+        function updateStatusDisplay(status) {
+            const header = document.getElementById('status-header');
+            const statusText = document.getElementById('status-text');
+            
+            if (status.configured && status.mode === 'real') {
+                header.style.backgroundColor = '#28a745';
+                statusText.textContent = 'Active (Real Email Delivery)';
+                updateIndicator('config-status', 'success', 'Configured');
+                updateIndicator('emailjs-status', 'success', 'Loaded');
+                updateIndicator('service-status', 'success', 'Connected');
+                updateIndicator('delivery-status', 'success', 'Real Emails');
+            } else if (status.mode === 'demo') {
+                header.style.backgroundColor = '#ffc107';
+                statusText.textContent = 'Demo Mode (Simulated Emails)';
+                updateIndicator('config-status', 'warning', 'Demo');
+                updateIndicator('emailjs-status', 'info', 'Loaded');
+                updateIndicator('service-status', 'warning', 'Demo');
+                updateIndicator('delivery-status', 'warning', 'Simulated');
+            } else {
+                header.style.backgroundColor = '#dc3545';
+                statusText.textContent = 'Not Configured';
+                updateIndicator('config-status', 'danger', 'Missing');
+                updateIndicator('emailjs-status', 'secondary', 'Unknown');
+                updateIndicator('service-status', 'danger', 'Offline');
+                updateIndicator('delivery-status', 'danger', 'Disabled');
+            }
+        }
+
+        function updateIndicator(id, type, text) {
+            const indicator = document.getElementById(id);
+            const icon = indicator.querySelector('i');
+            const badge = indicator.querySelector('.badge');
+            
+            // Update icon color
+            const colors = {
+                success: '#28a745',
+                warning: '#ffc107',
+                info: '#17a2b8',
+                danger: '#dc3545',
+                secondary: '#6c757d'
+            };
+            icon.style.color = colors[type];
+            
+            // Update badge
+            badge.className = `badge bg-${type}`;
+            badge.textContent = text;
+        }
+
+        function updateConfigDetails(status) {
+            const config = window.EmailService?.getEmailConfig() || {};
+            
+            document.getElementById('config-service-id').textContent = config.serviceId || '-';
+            document.getElementById('config-provider').textContent = config.provider || '-';
+            
+            const modeSpan = document.getElementById('config-mode');
+            modeSpan.textContent = status.mode || '-';
+            modeSpan.className = `badge bg-${status.mode === 'real' ? 'success' : status.mode === 'demo' ? 'warning' : 'secondary'}`;
+            
+            document.getElementById('config-setup-date').textContent = 
+                config.setupDate ? new Date(config.setupDate).toLocaleDateString() : '-';
+            document.getElementById('config-welcome-template').textContent = 
+                config.templateId?.welcome || '-';
+            document.getElementById('config-login-template').textContent = 
+                config.templateId?.login || '-';
+        }
+
+        async function openSetupWizard() {
+            if (window.EmailService?.quickSetupEmail) {
+                const result = await window.EmailService.quickSetupEmail();
+                if (result) {
+                    setTimeout(refreshStatus, 1000);
+                }
+            }
+        }
+
+        async function testEmailService() {
+            const email = prompt('Enter your email address for testing:');
+            if (email) {
+                await sendTestEmail(email);
+            }
+        }
+
+        async function sendTestEmail(email = null) {
+            const testEmail = email || document.getElementById('test-email').value;
+            const resultDiv = document.getElementById('test-result');
+            
+            if (!testEmail) {
+                resultDiv.innerHTML = '<div class="alert alert-danger">Please enter an email address</div>';
+                return;
+            }
+            
+            resultDiv.innerHTML = '<div class="alert alert-info"><i class="fa-solid fa-spinner fa-spin"></i> Sending test email...</div>';
+            
+            try {
+                if (window.EmailService?.testEmailConfiguration) {
+                    const result = await window.EmailService.testEmailConfiguration(testEmail);
+                    resultDiv.innerHTML = '<div class="alert alert-success"><i class="fa-solid fa-check"></i> Test email sent successfully! Check your inbox.</div>';
+                } else {
+                    // Fallback to welcome email test
+                    const testUser = { username: 'Test User', email: testEmail, id: Date.now() };
+                    const result = await window.EmailService.sendWelcomeEmail(testUser);
+                    
+                    if (result.mode === 'real') {
+                        resultDiv.innerHTML = '<div class="alert alert-success"><i class="fa-solid fa-check"></i> Real test email sent! Check your inbox.</div>';
+                    } else {
+                        resultDiv.innerHTML = '<div class="alert alert-warning"><i class="fa-solid fa-exclamation-triangle"></i> Test email sent in demo mode. Configure EmailJS for real delivery.</div>';
+                    }
+                }
+            } catch (error) {
+                resultDiv.innerHTML = '<div class="alert alert-danger"><i class="fa-solid fa-times"></i> Error: ' + error.message + '</div>';
+            }
+        }
+
+        function exportConfig() {
+            if (window.EmailConfigManager?.exportConfig) {
+                const config = window.EmailConfigManager.exportConfig();
+                const blob = new Blob([config], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'vk-furniture-email-config.json';
+                a.click();
+                URL.revokeObjectURL(url);
+            }
+        }
+
+        function resetToDemo() {
+            if (confirm('Are you sure you want to reset to demo mode? This will remove your EmailJS configuration.')) {
+                if (window.EmailConfigManager?.resetToDemo) {
+                    window.EmailConfigManager.resetToDemo();
+                    setTimeout(refreshStatus, 500);
+                }
+            }
+        }
+    </script>
+
+</body>
+</html>

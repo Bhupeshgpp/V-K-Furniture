@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final Working Email Test - VK Furniture</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .test-container {
+            max-width: 700px;
+            margin: 50px auto;
+            padding: 40px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+        .btn-final {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            border: none;
+            color: white;
+            padding: 15px 40px;
+            font-weight: bold;
+            border-radius: 10px;
+            font-size: 18px;
+        }
+        .btn-final:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            color: white;
+        }
+        .console-output {
+            background: #1e1e1e;
+            color: #00ff00;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 15px;
+        }
+        .status-box {
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-weight: 500;
+        }
+        .status-success {
+            background: #d4edda;
+            border: 2px solid #28a745;
+            color: #155724;
+        }
+        .status-error {
+            background: #f8d7da;
+            border: 2px solid #dc3545;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="test-container">
+        <div class="text-center mb-4">
+            <h1><i class="fa-solid fa-couch"></i> VK Furniture</h1>
+            <h2>✅ Final Working Email Test</h2>
+            <p class="text-muted">Test your fixed EmailJS template with real credentials</p>
+        </div>
+
+        <div class="alert alert-success">
+            <h5><i class="fa-solid fa-check-circle"></i> Your EmailJS Configuration</h5>
+            <div class="row">
+                <div class="col-md-4">
+                    <strong>Service ID:</strong><br>
+                    <code>service_2ta486j</code>
+                </div>
+                <div class="col-md-4">
+                    <strong>Public Key:</strong><br>
+                    <code>e4xxCrdSD3xJ1ZTPA</code>
+                </div>
+                <div class="col-md-4">
+                    <strong>Template ID:</strong><br>
+                    <code>template_welcome</code>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header" style="background-color: #28a745; color: white;">
+                <h5 class="mb-0"><i class="fa-solid fa-rocket"></i> Test Final Working Email System</h5>
+            </div>
+            <div class="card-body">
+                <form id="final-test-form">
+                    <div class="mb-3">
+                        <label for="test-email" class="form-label">Your Email Address:</label>
+                        <input type="email" class="form-control form-control-lg" id="test-email" 
+                               placeholder="Enter your email to receive the test" required>
+                    </div>
+                    
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-final">
+                            <i class="fa-solid fa-paper-plane"></i> Send Real Email Now
+                        </button>
+                    </div>
+                </form>
+                
+                <div id="test-status"></div>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header">
+                <h6 class="mb-0"><i class="fa-solid fa-terminal"></i> Console Output</h6>
+            </div>
+            <div class="card-body">
+                <div id="console-output" class="console-output">
+                    Final working email system loading...<br>
+                </div>
+            </div>
+        </div>
+
+        <div class="alert alert-info mt-4">
+            <h6><i class="fa-solid fa-lightbulb"></i> What this test does:</h6>
+            <ul class="mb-0">
+                <li>✅ Uses your fixed EmailJS template</li>
+                <li>✅ Sends real email to your inbox</li>
+                <li>✅ Tests the complete VK Furniture welcome message</li>
+                <li>✅ Verifies all credentials are working</li>
+                <li>✅ Shows detailed console logs for debugging</li>
+            </ul>
+        </div>
+
+        <div class="text-center mt-4">
+            <a href="signup.html" class="btn btn-outline-success">
+                <i class="fa-solid fa-user-plus"></i> Test Signup Process
+            </a>
+            <a href="emailjs-diagnostic.html" class="btn btn-outline-primary ms-2">
+                <i class="fa-solid fa-stethoscope"></i> Run Diagnostics
+            </a>
+            <a href="index.html" class="btn btn-outline-secondary ms-2">
+                <i class="fa-solid fa-home"></i> Home
+            </a>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script src="email-final-working.js"></script>
+
+    <script>
+        // Console output handler
+        function addToConsole(message) {
+            const consoleOutput = document.getElementById('console-output');
+            const timestamp = new Date().toLocaleTimeString();
+            consoleOutput.innerHTML += `[${timestamp}] ${message}<br>`;
+            consoleOutput.scrollTop = consoleOutput.scrollHeight;
+        }
+
+        // Override console for this page
+        const originalLog = console.log;
+        const originalError = console.error;
+        
+        console.log = function(...args) {
+            originalLog.apply(console, args);
+            addToConsole('LOG: ' + args.join(' '));
+        };
+        
+        console.error = function(...args) {
+            originalError.apply(console, args);
+            addToConsole('ERROR: ' + args.join(' '));
+        };
+
+        // Show status
+        function showStatus(message, type) {
+            const statusDiv = document.getElementById('test-status');
+            statusDiv.className = `status-box status-${type}`;
+            statusDiv.innerHTML = message;
+        }
+
+        // Form submission handler
+        document.getElementById('final-test-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('test-email').value.trim();
+            
+            if (!email) {
+                showStatus('❌ Please enter your email address', 'error');
+                return;
+            }
+            
+            // Validate email format
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                showStatus('❌ Please enter a valid email address', 'error');
+                return;
+            }
+            
+            // Show loading
+            showStatus(`
+                <i class="fa-solid fa-spinner fa-spin"></i> 
+                <strong>Sending final working email to ${email}...</strong><br>
+                <small>Using your fixed EmailJS template and credentials</small>
+            `, 'info');
+            
+            try {
+                addToConsole('🚀 Starting final working email test...');
+                
+                // Test with final working email system
+                let result = null;
+                
+                if (window.FinalWorkingEmailSystem && window.FinalWorkingEmailSystem.sendFinalWorkingEmail) {
+                    addToConsole('📧 Using FinalWorkingEmailSystem...');
+                    
+                    const testUser = {
+                        username: 'Final Test User',
+                        email: email,
+                        id: Date.now()
+                    };
+                    
+                    result = await window.FinalWorkingEmailSystem.sendFinalWorkingEmail(testUser);
+                    
+                } else if (window.sendFinalWorkingEmail) {
+                    addToConsole('📧 Using sendFinalWorkingEmail function...');
+                    
+                    const testUser = {
+                        username: 'Final Test User',
+                        email: email,
+                        id: Date.now()
+                    };
+                    
+                    result = await window.sendFinalWorkingEmail(testUser);
+                    
+                } else {
+                    throw new Error('Final working email system not available');
+                }
+                
+                addToConsole('📊 Final test result: ' + JSON.stringify(result));
+                
+                if (result && result.success && result.emailSent) {
+                    showStatus(`
+                        <h6><i class="fa-solid fa-check-circle"></i> SUCCESS!</h6>
+                        <p><strong>Final working email sent to ${email}!</strong></p>
+                        <p>📧 Check your inbox (and spam folder) within 1-2 minutes</p>
+                        <p>🎉 Your EmailJS template is working perfectly!</p>
+                        <p><strong>Response:</strong> ${result.message}</p>
+                    `, 'success');
+                    
+                    addToConsole('🎉 FINAL WORKING EMAIL TEST SUCCESSFUL!');
+                    
+                } else {
+                    throw new Error(result ? result.message : 'Unknown error occurred');
+                }
+                
+            } catch (error) {
+                addToConsole('❌ Final working email test failed: ' + error.message);
+                
+                showStatus(`
+                    <h6><i class="fa-solid fa-times-circle"></i> Test Failed</h6>
+                    <p><strong>Error:</strong> ${error.message}</p>
+                    <p>Check the console output below for details</p>
+                `, 'error');
+            }
+        });
+
+        // Auto-initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            addToConsole('🚀 Final Working Email Test page loaded');
+            
+            setTimeout(() => {
+                if (window.FinalWorkingEmailSystem) {
+                    addToConsole('✅ Final Working Email System detected');
+                    addToConsole('📧 Ready to test with your fixed template');
+                } else {
+                    addToConsole('⚠️ Final Working Email System not detected');
+                }
+            }, 2000);
+        });
+    </script>
+
+</body>
+</html>

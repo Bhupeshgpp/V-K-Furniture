@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Button Test - VK Furniture</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #dc3545 0%, #fd7e14 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .test-container {
+            max-width: 700px;
+            margin: 50px auto;
+            padding: 40px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+        .btn-test {
+            background: linear-gradient(135deg, #dc3545, #fd7e14);
+            border: none;
+            color: white;
+            padding: 15px 30px;
+            font-weight: bold;
+            border-radius: 10px;
+            margin: 10px;
+        }
+        .btn-test:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            color: white;
+        }
+        .login-demo {
+            background: #f8f9fa;
+            border: 2px solid #dc3545;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+        }
+        .console-output {
+            background: #1e1e1e;
+            color: #00ff00;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            max-height: 200px;
+            overflow-y: auto;
+            margin-top: 15px;
+        }
+        .status-box {
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-weight: 500;
+        }
+        .status-success { background: #d4edda; border: 2px solid #28a745; color: #155724; }
+        .status-error { background: #f8d7da; border: 2px solid #dc3545; color: #721c24; }
+    </style>
+</head>
+<body>
+
+    <div class="test-container">
+        <div class="text-center mb-4">
+            <h1><i class="fa-solid fa-couch"></i> VK Furniture</h1>
+            <h2>🔐 Login Button Test</h2>
+            <p class="text-muted">Test login button functionality and authentication</p>
+        </div>
+
+        <div class="card">
+            <div class="card-header" style="background-color: #dc3545; color: white;">
+                <h5 class="mb-0"><i class="fa-solid fa-sign-in-alt"></i> Login Button Tests</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <button onclick="testLoginFunction()" class="btn btn-test w-100">
+                            <i class="fa-solid fa-code"></i> Test Login Function
+                        </button>
+                    </div>
+                    <div class="col-md-6">
+                        <button onclick="testLoginButton()" class="btn btn-test w-100">
+                            <i class="fa-solid fa-mouse-pointer"></i> Test Login Button
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="test-status" class="mt-3"></div>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header" style="background-color: #fd7e14; color: white;">
+                <h6 class="mb-0"><i class="fa-solid fa-user-check"></i> Demo Login Form</h6>
+            </div>
+            <div class="card-body">
+                <div class="login-demo">
+                    <h5 class="text-center mb-4">Test Login Form</h5>
+                    <form id="demo-login-form" onsubmit="event.preventDefault(); handleDemoLogin();">
+                        <div class="mb-3">
+                            <input type="text" class="form-control" placeholder="User Name" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="password" class="form-control" placeholder="Password" required>
+                        </div>
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-test">
+                                <i class="fa-solid fa-sign-in-alt"></i> LOG IN (Demo)
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="alert alert-info">
+                    <h6><i class="fa-solid fa-info-circle"></i> Test Credentials:</h6>
+                    <p class="mb-0">
+                        <strong>Username:</strong> testuser<br>
+                        <strong>Password:</strong> password123
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header">
+                <h6 class="mb-0"><i class="fa-solid fa-terminal"></i> Console Output</h6>
+            </div>
+            <div class="card-body">
+                <div id="console-output" class="console-output">
+                    Login button test page loaded...<br>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-4">
+            <a href="login.html" class="btn btn-outline-primary">
+                <i class="fa-solid fa-sign-in-alt"></i> Test Real Login Page
+            </a>
+            <a href="signup.html" class="btn btn-outline-success ms-2">
+                <i class="fa-solid fa-user-plus"></i> Signup
+            </a>
+            <a href="index.html" class="btn btn-outline-secondary ms-2">
+                <i class="fa-solid fa-home"></i> Home
+            </a>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script src="email-protection-system.js"></script>
+    <script src="login-protection-system.js"></script>
+
+    <script>
+        // Console output handler
+        function addToConsole(message) {
+            const consoleOutput = document.getElementById('console-output');
+            const timestamp = new Date().toLocaleTimeString();
+            consoleOutput.innerHTML += `[${timestamp}] ${message}<br>`;
+            consoleOutput.scrollTop = consoleOutput.scrollHeight;
+        }
+
+        // Override console for this page
+        const originalLog = console.log;
+        const originalError = console.error;
+        
+        console.log = function(...args) {
+            originalLog.apply(console, args);
+            addToConsole('LOG: ' + args.join(' '));
+        };
+        
+        console.error = function(...args) {
+            originalError.apply(console, args);
+            addToConsole('ERROR: ' + args.join(' '));
+        };
+
+        // Show status
+        function showStatus(message, type) {
+            const statusDiv = document.getElementById('test-status');
+            statusDiv.className = `status-box status-${type}`;
+            statusDiv.innerHTML = message;
+        }
+
+        // Test login function
+        function testLoginFunction() {
+            addToConsole('🧪 Testing handleLogin function...');
+            
+            if (typeof handleLogin === 'function') {
+                addToConsole('✅ handleLogin function found');
+                
+                showStatus(`
+                    <h6>✅ Login Function Test</h6>
+                    <p><strong>Function:</strong> handleLogin() exists</p>
+                    <p><strong>Type:</strong> ${typeof handleLogin}</p>
+                    <p><strong>Status:</strong> Ready to use</p>
+                `, 'success');
+                
+            } else {
+                addToConsole('❌ handleLogin function not found');
+                
+                showStatus(`
+                    <h6>❌ Login Function Test Failed</h6>
+                    <p>handleLogin function not available</p>
+                    <p>Check if script.js is loaded properly</p>
+                `, 'error');
+            }
+        }
+
+        // Test login button
+        function testLoginButton() {
+            addToConsole('🧪 Testing login button functionality...');
+            
+            // Check if we can find login inputs
+            const usernameInput = document.querySelector('input[placeholder="User Name"]');
+            const passwordInput = document.querySelector('input[placeholder="Password"]');
+            
+            if (usernameInput && passwordInput) {
+                addToConsole('✅ Login form inputs found');
+                
+                // Fill test data
+                usernameInput.value = 'testuser';
+                passwordInput.value = 'password123';
+                
+                addToConsole('📝 Test data filled');
+                
+                // Test the login function
+                if (typeof handleLogin === 'function') {
+                    addToConsole('🔄 Calling handleLogin function...');
+                    
+                    try {
+                        handleLogin();
+                        
+                        showStatus(`
+                            <h6>✅ Login Button Test</h6>
+                            <p><strong>Form inputs:</strong> Found and filled</p>
+                            <p><strong>Function call:</strong> Successful</p>
+                            <p><strong>Test data:</strong> testuser / password123</p>
+                            <p>Check console for login process details</p>
+                        `, 'success');
+                        
+                    } catch (error) {
+                        addToConsole('❌ Login function error: ' + error.message);
+                        
+                        showStatus(`
+                            <h6>❌ Login Button Test Failed</h6>
+                            <p><strong>Error:</strong> ${error.message}</p>
+                        `, 'error');
+                    }
+                } else {
+                    showStatus(`
+                        <h6>❌ Login Function Not Available</h6>
+                        <p>handleLogin function not found</p>
+                    `, 'error');
+                }
+                
+            } else {
+                addToConsole('❌ Login form inputs not found');
+                
+                showStatus(`
+                    <h6>❌ Login Form Not Found</h6>
+                    <p>Could not find login form inputs</p>
+                    <p>Expected: input[placeholder="User Name"] and input[placeholder="Password"]</p>
+                `, 'error');
+            }
+        }
+
+        // Handle demo login
+        async function handleDemoLogin() {
+            addToConsole('🔐 Demo login attempt...');
+            
+            const form = document.getElementById('demo-login-form');
+            const usernameInput = form.querySelector('input[placeholder="User Name"]');
+            const passwordInput = form.querySelector('input[placeholder="Password"]');
+            
+            const username = usernameInput.value.trim();
+            const password = passwordInput.value.trim();
+            
+            addToConsole('👤 Username: ' + username);
+            addToConsole('🔒 Password length: ' + password.length);
+            
+            if (username && password) {
+                // Test with protection system
+                if (window.LoginProtection && window.LoginProtection.protectedLogin) {
+                    addToConsole('🔐 Using protected login system...');
+                    
+                    const result = await window.LoginProtection.protectedLogin(username, password);
+                    
+                    if (result.success) {
+                        addToConsole('✅ Demo login successful!');
+                        
+                        showStatus(`
+                            <h6>✅ Demo Login Successful!</h6>
+                            <p><strong>Username:</strong> ${username}</p>
+                            <p><strong>User:</strong> ${result.user.username}</p>
+                            <p><strong>Email:</strong> ${result.user.email}</p>
+                            <p>🎉 Login system is working!</p>
+                        `, 'success');
+                        
+                    } else {
+                        addToConsole('❌ Demo login failed: ' + result.message);
+                        
+                        showStatus(`
+                            <h6>❌ Demo Login Failed</h6>
+                            <p><strong>Error:</strong> ${result.message}</p>
+                            <p>Try creating an account first or use existing credentials</p>
+                        `, 'error');
+                    }
+                } else {
+                    addToConsole('⚠️ Protection system not available, using basic login');
+                    
+                    // Basic login simulation
+                    const user = {
+                        id: Date.now(),
+                        username: username,
+                        email: username.includes('@') ? username : username + '@example.com',
+                        loginTime: new Date().toISOString()
+                    };
+                    
+                    localStorage.setItem('currentUser', JSON.stringify(user));
+                    window.currentUser = user;
+                    
+                    addToConsole('✅ Basic demo login successful!');
+                    
+                    showStatus(`
+                        <h6>✅ Basic Demo Login Successful!</h6>
+                        <p><strong>Username:</strong> ${username}</p>
+                        <p><strong>User ID:</strong> ${user.id}</p>
+                        <p>🎉 Basic login system is working!</p>
+                    `, 'success');
+                }
+            } else {
+                addToConsole('❌ Please fill all fields');
+                
+                showStatus(`
+                    <h6>❌ Incomplete Form</h6>
+                    <p>Please enter both username and password</p>
+                `, 'error');
+            }
+        }
+
+        // Auto-initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            addToConsole('🔐 Login Button Test page loaded');
+            
+            setTimeout(() => {
+                testLoginFunction();
+            }, 1000);
+        });
+    </script>
+
+</body>
+</html>

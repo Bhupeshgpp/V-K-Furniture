@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Test - VK Furniture</title>
+    <link rel="shortcut icon" type="image" href="./Images/Logo3.jpeg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- top navbar -->
+    <div class="top-navbar">
+        <div class="top-icons">
+            <i class="fa-brands fa-twitter"></i>
+            <i class="fa-brands fa-facebook-f"></i>
+            <i class="fa-brands fa-instagram"></i>
+        </div>
+        <div class="title">
+            <h2>V K Furniture</h2>
+        </div>
+        <div class="other-links">
+            <button id="btn-login"><a href="login.html">Login</a></button>
+            <button id="btn-signup"><a href="signup.html">Sign up</a></button>
+            <i class="fa-solid fa-user"></i>
+            <i class="fa-solid fa-cart-shopping"></i>
+        </div>
+    </div>
+
+    <!-- navbar -->
+    <nav class="navbar navbar-expand-lg" id="navbar">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="#"><img src="./Images/Logo1.jpeg" alt="" width="120px"></a>
+          <div class="collapse navbar-collapse">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+              <li class="nav-item">
+                <a class="nav-link" href="index.html">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="signup.html">Sign Up</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="login.html">Login</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+    </nav>
+
+    <!-- Email Test Content -->
+    <div class="container" style="margin-top: 50px; min-height: 70vh;">
+        <h1 class="text-center mb-4" style="color: #1c1c50; font-weight: bold;">🧪 Email System Test</h1>
+        
+        <!-- Test Status -->
+        <div class="row mb-4">
+            <div class="col-md-8 mx-auto">
+                <div class="alert alert-info text-center">
+                    <h5><i class="fa-solid fa-info-circle"></i> Real Email Testing</h5>
+                    <p class="mb-0">This page tests the actual email delivery system. Enter your real email address to receive test emails.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Welcome Email Test -->
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header" style="background-color: #28a745; color: white;">
+                        <h5 class="mb-0"><i class="fa-solid fa-user-plus"></i> Test Welcome Email</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>Test the welcome email that new users receive when they sign up.</p>
+                        <form id="welcome-test-form">
+                            <div class="mb-3">
+                                <label class="form-label">Your Name:</label>
+                                <input type="text" class="form-control" id="test-name" placeholder="Enter your name" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Your Email:</label>
+                                <input type="email" class="form-control" id="test-email" placeholder="Enter your email address" required>
+                            </div>
+                            <button type="submit" class="btn btn-success w-100">
+                                <i class="fa-solid fa-paper-plane"></i> Send Welcome Email
+                            </button>
+                        </form>
+                        <div id="welcome-result" class="mt-3"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header" style="background-color: #17a2b8; color: white;">
+                        <h5 class="mb-0"><i class="fa-solid fa-info-circle"></i> Login Notifications Disabled</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>Login notifications have been removed to simplify the email system.</p>
+                        <div class="alert alert-info">
+                            <h6><i class="fa-solid fa-lightbulb"></i> Focus on Welcome Emails</h6>
+                            <p class="mb-0">The system now only sends welcome emails when users sign up. This ensures a better user experience and reduces email noise.</p>
+                        </div>
+                        <button class="btn btn-outline-info w-100" disabled>
+                            <i class="fa-solid fa-ban"></i> Login Notifications Disabled
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Test -->
+        <div class="row mb-4">
+            <div class="col-md-8 mx-auto">
+                <div class="card">
+                    <div class="card-header" style="background-color: #dc3545; color: white;">
+                        <h5 class="mb-0"><i class="fa-solid fa-bolt"></i> Quick Email Test</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>Send a quick test email to verify the system is working:</p>
+                        <div class="row">
+                            <div class="col-md-8">
+                                <input type="email" class="form-control" id="quick-test-email" placeholder="Enter your email for quick test">
+                            </div>
+                            <div class="col-md-4">
+                                <button class="btn btn-danger w-100" onclick="quickEmailTest()">
+                                    <i class="fa-solid fa-rocket"></i> Quick Test
+                                </button>
+                            </div>
+                        </div>
+                        <div id="quick-result" class="mt-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Instructions -->
+        <div class="row">
+            <div class="col-md-10 mx-auto">
+                <div class="card">
+                    <div class="card-header" style="background-color: #6f42c1; color: white;">
+                        <h5 class="mb-0"><i class="fa-solid fa-lightbulb"></i> How to Test</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <h6><i class="fa-solid fa-envelope"></i> Step 1: Enter Email</h6>
+                                <p class="text-muted">Use your real email address to receive the test emails.</p>
+                            </div>
+                            <div class="col-md-4">
+                                <h6><i class="fa-solid fa-paper-plane"></i> Step 2: Send Test</h6>
+                                <p class="text-muted">Click the send button to trigger the email delivery.</p>
+                            </div>
+                            <div class="col-md-4">
+                                <h6><i class="fa-solid fa-inbox"></i> Step 3: Check Inbox</h6>
+                                <p class="text-muted">Check your email inbox (and spam folder) for the test email.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="alert alert-warning mt-3">
+                            <h6><i class="fa-solid fa-exclamation-triangle"></i> Important Notes:</h6>
+                            <ul class="mb-0">
+                                <li>Emails may take 1-2 minutes to arrive</li>
+                                <li>Check your spam/junk folder if you don't see the email</li>
+                                <li>Make sure you enter a valid email address</li>
+                                <li>The system will show success/error notifications</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script src="script.js"></script>
+    <script src="email-config.js"></script>
+    <script src="email-service.js"></script>
+    <script src="email-setup-working.js"></script>
+    <script src="email-direct.js"></script>
+    
+    <script>
+        // Welcome email test
+        document.getElementById('welcome-test-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('test-name').value;
+            const email = document.getElementById('test-email').value;
+            const resultDiv = document.getElementById('welcome-result');
+            
+            if (!name || !email) {
+                resultDiv.innerHTML = '<div class="alert alert-danger">Please fill in all fields</div>';
+                return;
+            }
+            
+            resultDiv.innerHTML = '<div class="alert alert-info"><i class="fa-solid fa-spinner fa-spin"></i> Sending welcome email...</div>';
+            
+            try {
+                const testUser = {
+                    username: name,
+                    email: email,
+                    id: Date.now()
+                };
+                
+                let result;
+                if (window.DirectEmailSystem) {
+                    result = await window.DirectEmailSystem.sendDirectWelcomeEmail(testUser);
+                } else if (window.WorkingEmailSystem) {
+                    result = await window.WorkingEmailSystem.sendRealWelcomeEmail(testUser);
+                } else if (window.EmailService) {
+                    result = await window.EmailService.sendWelcomeEmail(testUser);
+                } else {
+                    throw new Error('Email service not available');
+                }
+                
+                if (result.success && result.emailSent) {
+                    resultDiv.innerHTML = '<div class="alert alert-success"><i class="fa-solid fa-check"></i> Welcome email sent successfully! Check your inbox.</div>';
+                } else {
+                    resultDiv.innerHTML = '<div class="alert alert-warning"><i class="fa-solid fa-exclamation-triangle"></i> Email sent in demo mode or failed: ' + result.message + '</div>';
+                }
+            } catch (error) {
+                resultDiv.innerHTML = '<div class="alert alert-danger"><i class="fa-solid fa-times"></i> Error: ' + error.message + '</div>';
+            }
+        });
+        
+        // Login notification test removed - only welcome emails supported
+        
+        // Quick test function
+        async function quickEmailTest() {
+            const email = document.getElementById('quick-test-email').value;
+            const resultDiv = document.getElementById('quick-result');
+            
+            if (!email) {
+                resultDiv.innerHTML = '<div class="alert alert-danger">Please enter an email address</div>';
+                return;
+            }
+            
+            resultDiv.innerHTML = '<div class="alert alert-info"><i class="fa-solid fa-spinner fa-spin"></i> Running quick email test...</div>';
+            
+            try {
+                let result;
+                if (window.DirectEmailSystem) {
+                    result = await window.DirectEmailSystem.testDirectEmailSystem(email);
+                } else if (window.WorkingEmailSystem) {
+                    result = await window.WorkingEmailSystem.testWorkingEmailSystem(email);
+                } else {
+                    const testUser = { username: 'Quick Test', email: email, id: Date.now() };
+                    const emailResult = await window.EmailService.sendWelcomeEmail(testUser);
+                    result = emailResult.success && emailResult.emailSent;
+                }
+                
+                if (result) {
+                    resultDiv.innerHTML = '<div class="alert alert-success"><i class="fa-solid fa-check"></i> Quick test successful! Email sent to ' + email + '</div>';
+                } else {
+                    resultDiv.innerHTML = '<div class="alert alert-warning"><i class="fa-solid fa-exclamation-triangle"></i> Quick test completed in demo mode</div>';
+                }
+            } catch (error) {
+                resultDiv.innerHTML = '<div class="alert alert-danger"><i class="fa-solid fa-times"></i> Quick test failed: ' + error.message + '</div>';
+            }
+        }
+        
+        // Auto-populate with example data
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('test-name').value = 'John Doe';
+        });
+    </script>
+
+</body>
+</html>

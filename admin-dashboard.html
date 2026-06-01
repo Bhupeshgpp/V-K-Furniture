@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - VK Furniture</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+    <style>
+        body {
+            background: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .admin-header {
+            background: linear-gradient(135deg, #dc3545, #6f42c1);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .admin-sidebar {
+            background: white;
+            min-height: calc(100vh - 80px);
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            padding: 0;
+        }
+        
+        .sidebar-nav {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .sidebar-nav li {
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .sidebar-nav a {
+            display: block;
+            padding: 15px 20px;
+            color: #495057;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar-nav a:hover,
+        .sidebar-nav a.active {
+            background: linear-gradient(135deg, #dc3545, #6f42c1);
+            color: white;
+        }
+        
+        .admin-content {
+            padding: 30px;
+        }
+        
+        .stats-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+        
+        .stats-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stats-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .stats-label {
+            color: #6c757d;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .data-table {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .table th {
+            background: #f8f9fa;
+            border: none;
+            font-weight: 600;
+            color: #495057;
+        }
+        
+        .btn-admin {
+            background: linear-gradient(135deg, #dc3545, #6f42c1);
+            border: none;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+        
+        .btn-admin:hover {
+            color: white;
+            transform: translateY(-1px);
+        }
+        
+        .admin-badge {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .section-hidden {
+            display: none;
+        }
+        
+        .section-active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Admin Header -->
+    <div class="admin-header">
+        <div class="container-fluid">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h3><i class="fa-solid fa-shield-halved"></i> VK Furniture Admin Dashboard</h3>
+                </div>
+                <div class="col-md-6 text-end">
+                    <span class="admin-badge me-3">
+                        <i class="fa-solid fa-user-shield"></i> Admin Panel
+                    </span>
+                    <button onclick="adminLogout()" class="btn btn-outline-light btn-sm">
+                        <i class="fa-solid fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-2 admin-sidebar">
+                <ul class="sidebar-nav">
+                    <li><a href="#" onclick="showSection('dashboard')" class="active" id="nav-dashboard">
+                        <i class="fa-solid fa-tachometer-alt"></i> Dashboard
+                    </a></li>
+                    <li><a href="#" onclick="showSection('users')" id="nav-users">
+                        <i class="fa-solid fa-users"></i> Manage Users
+                    </a></li>
+                    <li><a href="#" onclick="showSection('orders')" id="nav-orders">
+                        <i class="fa-solid fa-shopping-cart"></i> Manage Orders
+                    </a></li>
+                    <li><a href="#" onclick="showSection('products')" id="nav-products">
+                        <i class="fa-solid fa-box"></i> Manage Products
+                    </a></li>
+                    <li><a href="#" onclick="showSection('analytics')" id="nav-analytics">
+                        <i class="fa-solid fa-chart-bar"></i> Analytics
+                    </a></li>
+                    <li><a href="#" onclick="showSection('settings')" id="nav-settings">
+                        <i class="fa-solid fa-cog"></i> Settings
+                    </a></li>
+                </ul>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-10 admin-content">
+                
+                <!-- Dashboard Section -->
+                <div id="section-dashboard" class="section-active">
+                    <h4 class="mb-4">Dashboard Overview</h4>
+                    
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="stats-card text-center">
+                                <div class="stats-number text-primary" id="total-users">0</div>
+                                <div class="stats-label">Total Users</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stats-card text-center">
+                                <div class="stats-number text-success" id="total-orders">0</div>
+                                <div class="stats-label">Total Orders</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stats-card text-center">
+                                <div class="stats-number text-warning" id="total-products">0</div>
+                                <div class="stats-label">Total Products</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stats-card text-center">
+                                <div class="stats-number text-info" id="total-revenue">₹0</div>
+                                <div class="stats-label">Total Revenue</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <div class="data-table">
+                                <div class="p-3 border-bottom">
+                                    <h6 class="mb-0">Recent Users</h6>
+                                </div>
+                                <div class="p-3">
+                                    <div id="recent-users">Loading...</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="data-table">
+                                <div class="p-3 border-bottom">
+                                    <h6 class="mb-0">Recent Orders</h6>
+                                </div>
+                                <div class="p-3">
+                                    <div id="recent-orders">Loading...</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Users Section -->
+                <div id="section-users" class="section-hidden">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h4>Manage Users</h4>
+                        <button onclick="refreshUsers()" class="btn btn-admin">
+                            <i class="fa-solid fa-refresh"></i> Refresh
+                        </button>
+                    </div>
+                    
+                    <div class="data-table">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Username</th>
+                                    <th>Email</th>
+                                    <th>Signup Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="users-table-body">
+                                <tr>
+                                    <td colspan="6" class="text-center">Loading users...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Orders Section -->
+                <div id="section-orders" class="section-hidden">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h4>Manage Orders</h4>
+                        <button onclick="refreshOrders()" class="btn btn-admin">
+                            <i class="fa-solid fa-refresh"></i> Refresh
+                        </button>
+                    </div>
+                    
+                    <div class="data-table">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Items</th>
+                                    <th>Total</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="orders-table-body">
+                                <tr>
+                                    <td colspan="7" class="text-center">Loading orders...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Products Section -->
+                <div id="section-products" class="section-hidden">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h4>Manage Products</h4>
+                        <button onclick="addProduct()" class="btn btn-admin">
+                            <i class="fa-solid fa-plus"></i> Add Product
+                        </button>
+                    </div>
+                    
+                    <div class="data-table">
+                        <div class="p-3">
+                            <div id="products-content">Loading products...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analytics Section -->
+                <div id="section-analytics" class="section-hidden">
+                    <h4 class="mb-4">Analytics & Reports</h4>
+                    
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="data-table">
+                                <div class="p-3">
+                                    <div id="analytics-content">Loading analytics...</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Section -->
+                <div id="section-settings" class="section-hidden">
+                    <h4 class="mb-4">System Settings</h4>
+                    
+                    <div class="data-table">
+                        <div class="p-3">
+                            <div id="settings-content">Loading settings...</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script src="email-protection-system.js"></script>
+    <script src="admin-config.js"></script>
+    <script src="admin-dashboard.js"></script>
+
+</body>
+</html>

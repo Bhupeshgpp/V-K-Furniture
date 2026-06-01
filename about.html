@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VK Furniture</title>
+    <link rel="shortcut icon" type="image" href="./Images/Logo3.jpeg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="chatbot.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+    <!-- bootstrap links -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <!-- bootstrap links -->
+    <!-- fonts links -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@500&display=swap" rel="stylesheet">
+    <!-- fonts links -->
+</head>
+<body>
+
+    <!-- top navbar -->
+    <div class="top-navbar">
+        <div class="top-icons">
+            <i class="fa-brands fa-twitter"></i>
+            <i class="fa-brands fa-facebook-f"></i>
+            <i class="fa-brands fa-instagram"></i>
+        </div>
+        <div>
+            <h2>V K Furniture</h2>
+        </div>
+        <div class="other-links">
+            <button id="btn-login"><a href="login.html">Login</a></button>
+            <button id="btn-signup"><a href="signup.html">Sign up</a></button>
+
+            <i class="fa-solid fa-user"></i>
+            <i class="fa-solid fa-cart-shopping"></i>
+        </div>
+    </div>
+    <!-- top navbar -->
+
+        <!-- navbar -->
+        <nav class="navbar navbar-expand-lg" id="navbar">
+            <div class="container-fluid">
+              <a class="navbar-brand" href="#"><img src="./Images/Logo1.jpeg" alt="" width="120px"></a>
+              <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span><i class="fa-solid fa-bars" style="color: white;"></i></span>
+              </button>
+              <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                  <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="product.html">Products</a>
+                  </li>
+                  <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                      Category
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                        <li><a class="dropdown-item" href="product.html?category=chair" data-category="chair">Chairs</a></li>
+                        <li><a class="dropdown-item" href="product.html?category=table" data-category="table">Tables</a></li>
+                        <li><a class="dropdown-item" href="product.html?category=sofa" data-category="sofa">Sofa</a></li>
+                        <li><a class="dropdown-item" href="product.html?category=cupboard" data-category="cupboard">Cupboard</a></li>
+                        <li><a class="dropdown-item" href="product.html?category=dining-table" data-category="dining-table">Dining Table</a></li>
+                        <li><a class="dropdown-item" href="product.html?category=bed" data-category="bed">Bed</a></li>
+                        <li><a class="dropdown-item" href="product.html?category=dressing-table" data-category="dressing-table">Dressing Table</a></li>
+                        <li><a class="dropdown-item" href="product.html?category=mattress" data-category="mattress">Mattress</a></li>
+                        <li><a class="dropdown-item" href="product.html?category=tea-pie" data-category="tea-pie">Tea Pie Table</a></li>
+                        <li><a class="dropdown-item" href="product.html?category=office-chair" data-category="office-chair">Office Chair</a></li>
+                        <li><a class="dropdown-item" href="product.html?category=tv-case" data-category="tv-case">TV Case</a></li>
+                    </ul>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="about.html">About Us</a>
+                  </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="contact.html">Contact Us</a>
+                  </li>
+                </ul>
+               
+                <form class="d-flex" id="search-form">
+                  <input class="form-control me-2" type="search" placeholder="Search furniture..." aria-label="Search" id="search-input">
+                  <button class="btn btn-outline-success" type="submit" id="search-btn">
+                    <i class="fas fa-search"></i> Search
+                  </button>
+                </form>
+              </div>
+            </div>
+          </nav>
+        <!-- navbar -->
+
+
+
+<!-- about -->
+<div class="container" id="about">
+    <h1>ABOUT US</h1>
+    <div class="row" style="margin-top: 50px;">
+        <div class="col-md-6 py-3 py-md-0">
+            <div class="card">
+                <img src="./Images/Bg6.jpg" alt="">
+            </div>
+        </div>
+        <div class="col-md-6 py-3 py-md-0">
+            <p>Welcome to VK Furniture, your trusted furniture destination in Dharmapuri, Tamil Nadu. We specialize in providing high-quality furniture that combines style, comfort, and durability. Our extensive collection includes everything from elegant living room sets to functional office furniture, all designed to meet your unique needs and preferences.</p>
+            <p>Located in the heart of Dharmapuri, we have been serving the community with exceptional furniture solutions and outstanding customer service. Visit our showroom to experience our wide range of products firsthand and let our expert team help you create the perfect space for your home or office.</p>
+        </div>
+    </div>
+</div>
+<!-- about -->
+
+<!-- location -->
+<div class="container" id="location" style="margin-top: 80px;">
+    <h1 class="text-center">OUR LOCATION</h1>
+    <div class="row" style="margin-top: 50px;">
+        <div class="col-md-6 py-3 py-md-0">
+            <div class="location-info">
+                <h4><i class="fa-solid fa-location-dot"></i> Visit Our Store</h4>
+                <p><strong>Address:</strong> VK Furniture Showroom<br>
+                Dharmapuri, Tamil Nadu<br>
+                PIN: 636704</p>
+
+                <p><strong>Business Hours:</strong><br>
+                Monday - Saturday: 9:00 AM - 8:00 PM<br>
+                Sunday: 10:00 AM - 6:00 PM</p>
+
+                <p><strong>Contact:</strong><br>
+                <i class="fas fa-phone"></i> +000000000000000<br>
+                <i class="fa-solid fa-envelope"></i> example@gmail.com</p>
+
+                <p>We're conveniently located in Dharmapuri and serve customers across Tamil Nadu. Come visit us to explore our extensive furniture collection and get expert advice from our friendly staff.</p>
+            </div>
+        </div>
+        <div class="col-md-6 py-3 py-md-0">
+            <div class="map-container">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d125013.85819579804!2d78.15707!3d12.1211!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae2e8b93c84c1d%3A0x6da7e0b1b9c0c0c0!2sDharmapuri%2C%20Tamil%20Nadu%20636704!5e0!3m2!1sen!2sin!4v1699000000000!5m2!1sen!2sin"
+                    width="100%"
+                    height="400"
+                    style="border:0; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);"
+                    allowfullscreen=""
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- location -->
+
+
+<!-- offer -->
+    <div class="container" id="offer">
+        <div class="row">
+            <div class="col-md-4 py-3 py-md-0">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <h5>Free Shipping</h5>
+                <p>On order over ₹10000</p>
+            </div>
+            <div class="col-md-4 py-3 py-md-0">
+                <i class="fa-solid fa-truck"></i>
+                <h5>Fast Delivery</h5>
+                <p>In Tamil Nadu</p>
+            </div>
+            <div class="col-md-4 py-3 py-md-0">
+                <i class="fa-solid fa-thumbs-up"></i>
+                <h5>Big Choice</h5>
+                <p>Of product</p>
+            </div>
+        </div>
+    </div>
+<!-- offer -->
+
+
+
+
+
+
+<!-- footer -->
+<footer id="footer" style="margin-top: 50px;">
+<div class="footer-top">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-3 col-md-6 footer-content">
+                <h3>Furnitures</h3>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Delectus, hic?</p>
+                <p>
+                    Dharmapuri <br>
+                    Salem <br>
+                    Krishnagari <br>
+                </p>
+                <strong><i class="fas fa-phone"></i> Phone: <strong>+000000000000000</strong></strong><br>
+                <strong><i class="fa-solid fa-envelope"></i> Email: <strong>example@gmail.com</strong></strong>
+            </div>
+            <div class="col-lg-3 col-md-6 footer-links">
+                <h4>Usefull Links</h4>
+                <ul>
+                  <li><a href="index.html">Home</a></li>
+                  <li><a href="about.html">About</a></li>
+                  <li><a href="contact.html">Contact</a></li>
+                  <li><a href="#">Services</a></li>
+                  <li><a href="#">Privacy policay</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3 col-md-6 footer-links">
+                <h4>Our Services</h4>
+                <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Modi, rem!</p>
+                <ul>
+                    <li><a href="#">Home Delivery</a></li>
+                    <li><a href="#">Repair Services</a></li>
+                    <li><a href="#">Customer Support</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3 col-md-6 footer-links">
+                <h4>Our Social Network</h4>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Exercitationem, ad?</p>
+                <div class="socail-links mt-3">
+                    <a href="#" class="twiiter"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" class="twiiter"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="twiiter"><i class="fa-brands fa-google-plus"></i></a>
+                    <a href="#" class="twiiter"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="twiiter"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<hr>
+<div class="container py-4">
+    <div class="copyright">
+        &copy; Copyright <strong>Fashion</strong>.All Rights Reserved
+    </div>
+    <div class="credits">
+        Designed By <a href="#">SA coding</a>
+    </div>
+</div>
+</footer>
+<!-- footer -->
+
+<a href="#" class="arrow"><i><img src="./image/up-arrow.png" alt="" width="50px"></i></a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+    <script src="script.js"></script>
+    <script src="chatbot.js"></script>
+
+</body>
+</html>

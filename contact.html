@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VK Furniture</title>
+    <link rel="shortcut icon" type="image" href="./Images/Logo3.jpeg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="chatbot.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+    <!-- bootstrap links -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <!-- bootstrap links -->
+    <!-- fonts links -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@500&display=swap" rel="stylesheet">
+    <!-- fonts links -->
+</head>
+<body>
+
+    <!-- top navbar -->
+    <div class="top-navbar">
+        <div class="top-icons">
+            <i class="fa-brands fa-twitter"></i>
+            <i class="fa-brands fa-facebook-f"></i>
+            <i class="fa-brands fa-instagram"></i>
+        </div>
+        <div>
+            <h2>V K Furniture</h2>
+        </div>
+        <div class="other-links">
+            <button id="btn-login"><a href="login.html">Login</a></button>
+            <button id="btn-signup"><a href="signup.html">Sign up</a></button>
+
+            <i class="fa-solid fa-user"></i>
+            <i class="fa-solid fa-cart-shopping"></i>
+        </div>
+    </div>
+    <!-- top navbar -->
+
+        <!-- navbar -->
+        <nav class="navbar navbar-expand-lg" id="navbar">
+            <div class="container-fluid">
+              <a class="navbar-brand" href="#"><img src="./Images/Logo1.jpeg" alt="" width="120px"></a>
+              <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span><i class="fa-solid fa-bars" style="color: white;"></i></span>
+              </button>
+              <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                  <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="product.html">Products</a>
+                  </li>
+                  <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                      Category
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                        <li><a class="dropdown-item" href="product.html?category=chair" data-category="chair">Chairs</a></li>
+                        <li><a class="dropdown-item" href="product.html?category=table" data-category="table">Tables</a></li>
+                        <li><a class="dropdown-item" href="product.html?category=sofa" data-category="sofa">Sofa</a></li>
+                        <li><a class="dropdown-item" href="product.html?category=cupboard" data-category="cupboard">Cupboard</a></li>
+                        <li><a class="dropdown-item" href="product.html?category=dining-table" data-category="dining-table">Dining Table</a></li>
+                        <li><a class="dropdown-item" href="product.html?category=bed" data-category="bed">Bed</a></li>
+                        <li><a class="dropdown-item" href="product.html?category=dressing-table" data-category="dressing-table">Dressing Table</a></li>
+                        <li><a class="dropdown-item" href="product.html?category=mattress" data-category="mattress">Mattress</a></li>
+                        <li><a class="dropdown-item" href="product.html?category=tea-pie" data-category="tea-pie">Tea Pie Table</a></li>
+                        <li><a class="dropdown-item" href="product.html?category=office-chair" data-category="office-chair">Office Chair</a></li>
+                        <li><a class="dropdown-item" href="product.html?category=tv-case" data-category="tv-case">TV Case</a></li>
+                    </ul>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="about.html">About Us</a>
+                  </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="contact.html">Contact Us</a>
+                  </li>
+                </ul>
+               
+                <form class="d-flex" id="search-form">
+                  <input class="form-control me-2" type="search" placeholder="Search furniture..." aria-label="Search" id="search-input">
+                  <button class="btn btn-outline-success" type="submit" id="search-btn">
+                    <i class="fas fa-search"></i> Search
+                  </button>
+                </form>
+              </div>
+            </div>
+          </nav>
+        <!-- navbar -->
+
+        <!-- contact -->
+        <div class="container" id="contact">
+            <h1 class="text-center">CONTACT US</h1>
+            <div class="row" style="margin-top: 50px;">
+                <div class="col-md-4 py-3 py-md-0">
+                    <div class="card">
+                        <i class="fas fa-phone"> Phone</i>
+                        <h6>+91 9442288185</h6>
+                    </div>
+                </div>
+                <div class="col-md-4 py-3 py-md-0">
+                    <div class="card">
+                        <i class="fa-solid fa-envelope"> Email</i>
+                        <h6>dhaya5961@gmail.com</h6>
+                    </div>
+                </div>
+                <div class="col-md-4 py-3 py-md-0">
+                    <div class="card">
+                        <i class="fa-solid fa-location-dot"> Address</i>
+                        <h6>Dharmapuri, Tamilnadu</h6>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <form id="contactForm" class="row" style="margin-top: 30px;">
+                <div class="col-md-4 py-3 py-md-0">
+                    <input type="text" id="contactName" class="form-control" placeholder="Your Name *" required>
+                    <div class="invalid-feedback">Please enter your name.</div>
+                </div>
+                <div class="col-md-4 py-3 py-md-0">
+                    <input type="email" id="contactEmail" class="form-control" placeholder="Your Email *" required>
+                    <div class="invalid-feedback">Please enter a valid email address.</div>
+                </div>
+                <div class="col-md-4 py-3 py-md-0">
+                    <input type="tel" id="contactPhone" class="form-control" placeholder="Your Phone Number">
+                    <div class="invalid-feedback">Please enter a valid phone number.</div>
+                </div>
+                <div class="col-md-6 py-3 py-md-0">
+                    <input type="text" id="contactSubject" class="form-control" placeholder="Subject *" required>
+                    <div class="invalid-feedback">Please enter a subject.</div>
+                </div>
+                <div class="col-md-6 py-3 py-md-0">
+                    <select id="contactCategory" class="form-control" required>
+                        <option value="">Select Inquiry Type *</option>
+                        <option value="product">Product Inquiry</option>
+                        <option value="order">Order Status</option>
+                        <option value="support">Customer Support</option>
+                        <option value="complaint">Complaint</option>
+                        <option value="suggestion">Suggestion</option>
+                        <option value="other">Other</option>
+                    </select>
+                    <div class="invalid-feedback">Please select an inquiry type.</div>
+                </div>
+                <div class="form-group col-12" style="margin-top: 20px;">
+                    <textarea id="contactMessage" class="form-control" rows="6" placeholder="Your Message *" required></textarea>
+                    <div class="invalid-feedback">Please enter your message.</div>
+                </div>
+
+                <!-- Form Status Messages -->
+                <div id="contactFormStatus" class="col-12 mt-3" style="display: none;">
+                    <div id="statusMessage" class="alert" role="alert"></div>
+                </div>
+
+                <div id="messagebtn" class="text-center col-12 mt-4">
+                    <button type="submit" id="sendMessageBtn" class="btn-send-message">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                    <div id="sendingIndicator" style="display: none;" class="mt-2">
+                        <i class="fas fa-spinner fa-spin"></i> Sending your message...
+                    </div>
+                </div>
+            </form>
+            <!-- Contact Form End -->
+        </div>
+        <!-- contact -->
+
+
+
+
+
+
+
+
+
+<!-- footer -->
+<footer id="footer" style="margin-top: 50px;">
+<div class="footer-top">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-3 col-md-6 footer-content">
+                <h3>Furnitures</h3>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Delectus, hic?</p>
+                <p>
+                    Dharmapuri <br>
+                    Salem <br>
+                    Krishnagari <br>
+                </p>
+                <strong><i class="fas fa-phone"></i> Phone: <strong>+000000000000000</strong></strong><br>
+                <strong><i class="fa-solid fa-envelope"></i> Email: <strong>example@gmail.com</strong></strong>
+            </div>
+            <div class="col-lg-3 col-md-6 footer-links">
+                <h4>Usefull Links</h4>
+                <ul>
+                  <li><a href="index.html">Home</a></li>
+                  <li><a href="about.html">About</a></li>
+                  <li><a href="contact.html">Contact</a></li>
+                  <li><a href="#">Services</a></li>
+                  <li><a href="#">Privacy policay</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3 col-md-6 footer-links">
+                <h4>Our Services</h4>
+                <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Modi, rem!</p>
+                <ul>
+                    <li><a href="#">Home Delivery</a></li>
+                    <li><a href="#">Repair Services</a></li>
+                    <li><a href="#">Customer Support</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3 col-md-6 footer-links">
+                <h4>Our Social Network</h4>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Exercitationem, ad?</p>
+                <div class="socail-links mt-3">
+                    <a href="#" class="twiiter"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" class="twiiter"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="twiiter"><i class="fa-brands fa-google-plus"></i></a>
+                    <a href="#" class="twiiter"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="twiiter"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<hr>
+<div class="container py-4">
+    <div class="copyright">
+        &copy; Copyright <strong>Fashion</strong>.All Rights Reserved
+    </div>
+    <div class="credits">
+        Designed By <a href="#">SA coding</a>
+    </div>
+</div>
+</footer>
+<!-- footer -->
+
+<a href="#" class="arrow"><i><img src="./image/up-arrow.png" alt="" width="50px"></i></a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+    <!-- EmailJS -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script src="contact-email.js"></script>
+    <script src="script.js"></script>
+    <script src="chatbot.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VK Furniture</title>
+    <link rel="shortcut icon" type="image" href="./Images/Logo3.jpeg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+    <!-- bootstrap links -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <!-- bootstrap links -->
+    <!-- fonts links -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@500&display=swap" rel="stylesheet">
+    <!-- fonts links -->
+</head>
+<body>
+
+    <!-- top navbar -->
+    <div class="top-navbar">
+        <div class="top-icons">
+            <i class="fa-brands fa-twitter"></i>
+            <i class="fa-brands fa-facebook-f"></i>
+            <i class="fa-brands fa-instagram"></i>
+        </div>
+        <div>
+          <h2>V K Furniture</h2>
+      </div>
+        <div class="other-links">
+            <button id="btn-login"><a href="login.html">Login</a></button>
+            <button id="btn-signup"><a href="signup.html">Sign up</a></button>
+
+            <i class="fa-solid fa-user"></i>
+            <i class="fa-solid fa-cart-shopping"></i>
+        </div>
+    </div>
+    <!-- top navbar -->
+
+        <!-- navbar -->
+        <nav class="navbar navbar-expand-lg" id="navbar">
+            <div class="container-fluid">
+              <a class="navbar-brand" href="#"><img src="./Images/Logo1.jpeg" alt="" width="150px"></a>
+              <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span><i class="fa-solid fa-bars" style="color: white;"></i></span>
+              </button>
+              <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                  <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="product.html">Products</a>
+                  </li>
+                  <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                      Category
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown" style="background-color: #1c1c50;">
+                      <li><a class="dropdown-item" href="product.html?category=chair" data-category="chair">Chairs</a></li>
+                      <li><a class="dropdown-item" href="product.html?category=table" data-category="table">Tables</a></li>
+                      <li><a class="dropdown-item" href="product.html?category=sofa" data-category="sofa">Sofa</a></li>
+                      <li><a class="dropdown-item" href="product.html?category=cupboard" data-category="cupboard">Cupboard</a></li>
+                      <li><a class="dropdown-item" href="product.html?category=dining-table" data-category="dining-table">Dining Table</a></li>
+                      <li><a class="dropdown-item" href="product.html?category=bed" data-category="bed">Bed</a></li>
+                      <li><a class="dropdown-item" href="product.html?category=dressing-table" data-category="dressing-table">Dressing Table</a></li>
+                      <li><a class="dropdown-item" href="product.html?category=mattress" data-category="mattress">Mattress</a></li>
+                      <li><a class="dropdown-item" href="product.html?category=tea-pie" data-category="tea-pie">Tea Pie Table</a></li>
+                      <li><a class="dropdown-item" href="product.html?category=office-chair" data-category="office-chair">Office Chair</a></li>
+                      <li><a class="dropdown-item" href="product.html?category=tv-case" data-category="tv-case">TV Case</a></li>
+                    </ul>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="about.html">About Us</a>
+                  </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="contact.html">Contact Us</a>
+                  </li>
+                </ul>
+               
+                <form class="d-flex">
+                  <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+                  <button class="btn btn-outline-success" type="submit" id="search-btn">Search</button>
+                </form>
+              </div>
+            </div>
+          </nav>
+        <!-- navbar -->
+
+
+        <!-- login -->
+        <div class="container login">
+            <div class="row">
+                <div class="col-md-4" id="side1">
+                    <h3>Welcome Back!!</h3>
+                    <p>Lorem ipsum dolor sit amet consectetur.</p>
+                    <div id="btn"><a href="login.html">Login</a></div>
+                </div>
+                <div class="col-md-8" id="side2">
+                    <h3>Create Account</h3>
+                    <div class="inp">
+                        <input type="text" placeholder="User Name" id="signup-username" required>
+                        <input type="email" placeholder="Email" id="signup-email" required>
+                        <input type="password" placeholder="Password" id="signup-password" required>
+                    </div>
+                    <p>Join us and start shopping!</p>
+                    <div class="icons">
+                        <i class="fa-brands fa-twitter"></i>
+                        <i class="fa-brands fa-facebook-f"></i>
+                        <i class="fa-brands fa-instagram"></i>
+                    </div>
+                    <div id="login"><button onclick="handleSignupForm()">SIGN UP</button></div>
+                </div>
+            </div>
+        </div>
+        <!-- login -->
+
+
+
+
+
+
+
+
+
+<!-- footer -->
+<footer id="footer" style="margin-top: 50px;">
+<div class="footer-top">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-3 col-md-6 footer-content">
+                <h3>Fashion</h3>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Delectus, hic?</p>
+                <p>
+                    Karcahi <br>
+                    Sindh <br>
+                    Pakistan <br>
+                </p>
+                <strong><i class="fas fa-phone"></i> Phone: <strong>+000000000000000</strong></strong><br>
+                <strong><i class="fa-solid fa-envelope"></i> Email: <strong>example@gmail.com</strong></strong>
+            </div>
+            <div class="col-lg-3 col-md-6 footer-links">
+                <h4>Usefull Links</h4>
+                <ul>
+                  <li><a href="index.html">Home</a></li>
+                  <li><a href="about.html">About</a></li>
+                  <li><a href="contact.html">Contact</a></li>
+                  <li><a href="#">Services</a></li>
+                  <li><a href="#">Privacy policay</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3 col-md-6 footer-links">
+                <h4>Our Services</h4>
+                <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Modi, rem!</p>
+                <ul>
+                    <li><a href="#">Home Delivery</a></li>
+                    <li><a href="#">Repair Services</a></li>
+                    <li><a href="#">Customer Support</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3 col-md-6 footer-links">
+                <h4>Our Social Network</h4>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Exercitationem, ad?</p>
+                <div class="socail-links mt-3">
+                    <a href="#" class="twiiter"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" class="twiiter"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="twiiter"><i class="fa-brands fa-google-plus"></i></a>
+                    <a href="#" class="twiiter"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="twiiter"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<hr>
+<div class="container py-4">
+    <div class="copyright">
+        &copy; Copyright <strong>Fashion</strong>.All Rights Reserved
+    </div>
+    <div class="credits">
+        Designed By <a href="#">SA coding</a>
+    </div>
+</div>
+</footer>
+<!-- footer -->
+
+<a href="#" class="arrow"><i><img src="./image/up-arrow.png" alt="" width="50px"></i></a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+    <!-- EmailJS -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script src="script.js"></script>
+    <script src="email-config.js"></script>
+    <script src="email-service.js"></script>
+    <script src="email-setup-working.js"></script>
+    <script src="email-direct.js"></script>
+    <script src="email-working-fix.js"></script>
+    <script src="email-instant.js"></script>
+    <script src="email-fixed-working.js"></script>
+    <script src="email-quick-test.js"></script>
+    <script src="emailjs-template-test.js"></script>
+    <script src="email-simple-working.js"></script>
+    <script src="email-template-fix.js"></script>
+    <script src="email-direct-fix.js"></script>
+    <script src="email-final-working.js"></script>
+    <script src="email-quick-commands.js"></script>
+    <script src="email-protection-system.js"></script>
+    <script src="protection-commands.js"></script>
+    <script src="email-instant-fix.js"></script>
+    <script>
+        async function handleSignupForm() {
+            console.log('🔧 Starting protected signup process...');
+
+            const usernameInput = document.getElementById('signup-username');
+            const emailInput = document.getElementById('signup-email');
+            const passwordInput = document.getElementById('signup-password');
+
+            if (!usernameInput || !emailInput || !passwordInput) {
+                console.error('❌ Signup form inputs not found');
+                return;
+            }
+
+            const username = usernameInput.value.trim();
+            const email = emailInput.value.trim();
+            const password = passwordInput.value.trim();
+
+            console.log('📝 Form data:', { username, email: email, passwordLength: password.length });
+
+            // Use protected signup system
+            if (window.EmailProtection && window.EmailProtection.protectedSignup) {
+                console.log('🔒 Using protected signup system...');
+
+                const signupResult = await window.EmailProtection.protectedSignup(username, email, password);
+
+                if (!signupResult.success) {
+                    console.error('❌ Protected signup failed:', signupResult.message);
+                    return; // Error message already shown by protection system
+                }
+
+                const user = signupResult.user;
+                console.log('✅ Protected signup successful!');
+                console.log('👤 User created with protection:', user);
+
+                // Set global current user
+                window.currentUser = user;
+
+                // Send welcome email using final working system
+                try {
+                    console.log('📧 Starting email sending with final working system...');
+
+                    let emailResult = null;
+                    let emailSent = false;
+
+                    // Try final working email system first (highest priority)
+                    if (window.FinalWorkingEmailSystem && typeof window.FinalWorkingEmailSystem.sendFinalWorkingEmail === 'function') {
+                        console.log('📧 Using FinalWorkingEmailSystem');
+                        emailResult = await window.FinalWorkingEmailSystem.sendFinalWorkingEmail(user);
+                        emailSent = emailResult && emailResult.success && emailResult.emailSent;
+                        console.log('📧 FinalWorkingEmailSystem result:', emailResult);
+                    }
+                    // Try global final working function
+                    else if (typeof window.sendFinalWorkingEmail === 'function') {
+                        console.log('📧 Using sendFinalWorkingEmail function');
+                        emailResult = await window.sendFinalWorkingEmail(user);
+                        emailSent = emailResult && emailResult.success && emailResult.emailSent;
+                        console.log('📧 sendFinalWorkingEmail result:', emailResult);
+                    }
+                    // Fallback to signup email function
+                    else if (typeof window.sendSignupEmail === 'function') {
+                        console.log('📧 Using sendSignupEmail fallback');
+                        emailResult = await window.sendSignupEmail(user);
+                        emailSent = emailResult && emailResult.success;
+                        console.log('📧 sendSignupEmail result:', emailResult);
+                    } else {
+                        console.warn('⚠️ No email service available');
+                    }
+
+                    if (emailSent) {
+                        console.log('✅ Email sent successfully');
+                        console.log(`📧 Welcome email sent to ${user.email}! Check your inbox.`);
+                    } else if (emailResult) {
+                        console.log('⚠️ Email sending failed:', emailResult.message);
+                    }
+
+                } catch (error) {
+                    console.error('❌ Email sending error:', error);
+                }
+
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 3000);
+
+            } else {
+                // Fallback to basic signup if protection system not available
+                console.warn('⚠️ Protection system not available, using basic signup');
+
+                // Basic email validation
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    console.error('❌ Invalid email format');
+                    return;
+                }
+
+                if (username && email && password) {
+                    const user = {
+                        id: Date.now(),
+                        username: username,
+                        email: email,
+                        signupTime: new Date().toISOString()
+                    };
+
+                    window.currentUser = user;
+                    localStorage.setItem('currentUser', JSON.stringify(user));
+                    console.log('✅ Basic account created successfully!');
+
+                    // Continue with email sending...
+                    // (email sending code will be here)
+
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 3000);
+                } else {
+                    console.error('❌ Please fill all fields');
+                }
+            }
+        }
+
+        // Add form validation on input
+        document.addEventListener('DOMContentLoaded', function() {
+            const emailInput = document.getElementById('signup-email');
+            if (emailInput) {
+                emailInput.addEventListener('blur', function() {
+                    const email = this.value.trim();
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (email && !emailRegex.test(email)) {
+                        this.style.borderColor = '#dc3545';
+                        console.warn('⚠️ Invalid email format');
+                    } else {
+                        this.style.borderColor = '';
+                    }
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>
